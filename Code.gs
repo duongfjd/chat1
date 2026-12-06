@@ -204,7 +204,7 @@ function handleRequest_(action, token, payload) {
         });
     }
 
-    return jsonResponse_(Object.assign({ ok: true, mode: auth.mode }, result || {}));
+    return jsonResponse_(extendObj_({ ok: true, mode: auth.mode }, result || {}));
   } catch (err) {
     return jsonResponse_({
       ok: false,
@@ -1023,6 +1023,22 @@ function escapeHtml_(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function extendObj_(target, source) {
+  var out = {};
+  var k;
+  if (target) {
+    for (k in target) {
+      if (Object.prototype.hasOwnProperty.call(target, k)) out[k] = target[k];
+    }
+  }
+  if (source) {
+    for (k in source) {
+      if (Object.prototype.hasOwnProperty.call(source, k)) out[k] = source[k];
+    }
+  }
+  return out;
 }
 
 function jsonResponse_(obj) {

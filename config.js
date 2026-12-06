@@ -6,7 +6,7 @@
 window.APP_CONFIG = {
   // Dán URL Web App của Google Apps Script vào đây sau khi Deploy
   // Ví dụ: "https://script.google.com/macros/s/AKfycbx.../exec"
-  DEFAULT_API_URL: "https://script.google.com/macros/s/AKfycbxZkc7LHeSsIEnuT7BbngAJYa48muuqf0vU_Jol80Z2GqOUNqoJgDDB_KGDVUUIFSu4_g/exec",
+  DEFAULT_API_URL: "https://script.google.com/macros/s/AKfycbxUom0GZ8hxd9Cc1CfJldBi3slneZ4bOJfotBDSihG1K7o-icpyhoO7Mt7Bv0os0D2OpQ/exec",
 
   // Tên hiển thị ứng dụng
   APP_TITLE: "Kho Lưu Trữ Cá Nhân",

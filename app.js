@@ -2864,6 +2864,17 @@
       copyText(href, 'Đã sao chép mã Bookmarklet.');
     });
 
+    document.getElementById('btn-copy-codegs').addEventListener('click', async function () {
+      try {
+        var resp = await fetch('./Code.gs');
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        var code = await resp.text();
+        copyText(code, 'Đã sao chép toàn bộ nội dung Code.gs.');
+      } catch (err) {
+        showToast('Không tải được Code.gs (nếu mở file:// trực tiếp hãy mở file Code.gs cùng thư mục).', 'error');
+      }
+    });
+
     // Đóng modal chung
     document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
       btn.addEventListener('click', function () {

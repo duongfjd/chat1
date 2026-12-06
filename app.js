@@ -128,8 +128,8 @@
     // Kiểm tra bookmarklet quick-add (?quickUrl=...)
     handleIncomingQuickParams();
 
-    // Đồng bộ nền ngay khi mở app nếu đã cấu hình kết nối
-    if (state.apiUrl && state.token && state.isOnline) {
+    // Đồng bộ nền ngay khi mở app nếu đã cấu hình URL Web App
+    if (state.apiUrl && state.isOnline) {
       syncFromServer(true);
     }
   }
@@ -162,6 +162,28 @@
   }
 
   function parseUrlParams() {
+    // 1. Hỗ trợ Magic Setup Link dạng #connect=... (hash không bao giờ gửi lên HTTP server)
+    var hash = window.location.hash || '';
+    if (hash.indexOf('#connect=') === 0) {
+      try {
+        var encoded = hash.slice('#connect='.length);
+        var b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        var decodedJson = decodeURIComponent(escape(atob(b64)));
+        var cfg = JSON.parse(decodedJson);
+        if (cfg && cfg.apiUrl && /^https:\/\/script\.google\.com\//i.test(cfg.apiUrl) && cfg.token) {
+          state.apiUrl = String(cfg.apiUrl).trim();
+          state.token = String(cfg.token).trim();
+          state.isReadOnly = false;
+          safeSetStorage(STORAGE_KEYS.API_URL, state.apiUrl);
+          safeSetStorage(STORAGE_KEYS.TOKEN, state.token);
+          // Xóa ngay hash chứa token khỏi thanh địa chỉ & lịch sử trình duyệt
+          window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
+        }
+      } catch (e) {}
+    }
+
+    // 2. Hỗ trợ chế độ chia sẻ chỉ xem (?share=...)
     var params = new URLSearchParams(window.location.search);
     var shareToken = params.get('share');
     var apiOverride = params.get('api');
@@ -185,7 +207,7 @@
         url: qUrl,
         title: qTitle || ''
       });
-      if (!qTitle && state.apiUrl && state.token && state.isOnline) {
+      if (!qTitle && state.apiUrl && state.isOnline) {
         fetchMetaForUrlInput(qUrl);
       }
       // Làm sạch URL trên thanh địa chỉ
@@ -204,9 +226,6 @@
     if (!state.apiUrl) {
       throw new ApiError('NO_API_URL', 'Chưa cấu hình URL Google Apps Script.');
     }
-    if (!state.token) {
-      throw new ApiError('NO_TOKEN', 'Chưa nhập Secret Token.');
-    }
     if (!navigator.onLine) {
       throw new ApiError('OFFLINE', 'Thiết bị đang ngoại tuyến.');
     }
@@ -220,7 +239,7 @@
         },
         body: JSON.stringify({
           action: action,
-          token: state.token,
+          token: state.token || '',
           payload: payload || {}
         })
       });
@@ -262,7 +281,7 @@
   }
 
   async function syncFromServer(silent) {
-    if (!state.apiUrl || !state.token) {
+    if (!state.apiUrl) {
       if (!silent) openSettingsModal('connection');
       return;
     }
@@ -323,8 +342,8 @@
   function enqueueOrRun(action, payload, silentSuccess) {
     if (state.isReadOnly) return Promise.resolve();
 
-    if (!state.apiUrl || !state.token || !navigator.onLine) {
-      if (state.apiUrl && state.token) {
+    if (!state.apiUrl || !navigator.onLine) {
+      if (state.apiUrl) {
         state.syncQueue.push({
           id: genId('op'),
           action: action,
@@ -361,7 +380,7 @@
   }
 
   async function flushSyncQueue(silent) {
-    if (state.syncQueue.length === 0 || !state.apiUrl || !state.token || !navigator.onLine || state.isReadOnly) {
+    if (state.syncQueue.length === 0 || !state.apiUrl || !navigator.onLine || state.isReadOnly) {
       return;
     }
     var ops = state.syncQueue.slice();
@@ -971,7 +990,7 @@
         'Thiết bị đang ngoại tuyến. Đang hiển thị dữ liệu cache — mọi thay đổi sẽ tự đồng bộ khi có mạng lại (' + state.syncQueue.length + ' thao tác đang chờ).',
         []
       ));
-    } else if (state.syncQueue.length > 0 && state.apiUrl && state.token) {
+    } else if (state.syncQueue.length > 0 && state.apiUrl) {
       wrap.appendChild(createBanner(
         'warning',
         'Có ' + state.syncQueue.length + ' thay đổi ngoại tuyến chưa đẩy lên Google Sheets.',
@@ -979,7 +998,7 @@
       ));
     }
 
-    if (!state.apiUrl || !state.token) {
+    if (!state.apiUrl) {
       var actions = [
         { label: 'Kết nối Google Sheets', cls: 'btn-primary', onClick: function () { openSettingsModal('connection'); } }
       ];
@@ -1850,7 +1869,7 @@
         item.title = raw;
       }
       // Tự lấy tiêu đề từ Apps Script nền
-      if (state.apiUrl && state.token && navigator.onLine) {
+      if (state.apiUrl && navigator.onLine) {
         callApi('fetchUrlMeta', { url: raw }).then(function (meta) {
           if (meta && meta.title) {
             item.title = meta.title;
@@ -2016,7 +2035,7 @@
     try {
       // Nếu có file mới chọn để upload lên Google Drive
       if (type === 'file' && state.pendingUploadFile) {
-        if (!state.apiUrl || !state.token || !navigator.onLine) {
+        if (!state.apiUrl || !navigator.onLine) {
           throw new Error('Cần kết nối Google Apps Script và có mạng để tải tệp lên Google Drive.');
         }
         saveBtn.textContent = 'Đang tải tệp lên Drive...';
@@ -2276,7 +2295,7 @@
     previewContainer.style.fontSize = '13px';
     body.appendChild(previewContainer);
 
-    if (state.apiUrl && state.token && navigator.onLine) {
+    if (state.apiUrl && navigator.onLine) {
       callApi('getFilePreview', { driveFileId: item.driveFileId })
         .then(function (res) {
           previewContainer.innerHTML = '';
@@ -2409,7 +2428,7 @@
       renderAll();
       showToast('Đã nhập ' + importedItems.length + ' mục.', 'success');
 
-      if (state.apiUrl && state.token && navigator.onLine) {
+      if (state.apiUrl && navigator.onLine) {
         try {
           await callApi('importData', { items: importedItems, categories: importedCats, projects: importedProjs });
         } catch (err) {
@@ -2744,6 +2763,22 @@
       await syncFromServer(false);
     });
 
+    document.getElementById('btn-copy-magic-link').addEventListener('click', function () {
+      var apiUrl = document.getElementById('cfg-api-url').value.trim() || state.apiUrl;
+      var token = document.getElementById('cfg-secret-token').value.trim() || state.token;
+      if (!apiUrl) {
+        showToast('Vui lòng nhập URL Web App trước.', 'error');
+        return;
+      }
+      var payload = JSON.stringify({ apiUrl: apiUrl, token: token || '' });
+      var b64 = btoa(unescape(encodeURIComponent(payload)))
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/, '');
+      var magicUrl = window.location.origin + window.location.pathname + '#connect=' + b64;
+      copyText(magicUrl, 'Đã sao chép Link kết nối đa thiết bị (hãy lưu vào Bookmark đồng bộ).');
+    });
+
     document.getElementById('btn-seed-demo').addEventListener('click', function () {
       seedDemoData();
       closeModal('settings-modal');
@@ -2886,7 +2921,7 @@
     btn.disabled = true;
     btn.textContent = 'Đang lấy...';
     try {
-      if (state.apiUrl && state.token && navigator.onLine) {
+      if (state.apiUrl && navigator.onLine) {
         var meta = await callApi('fetchUrlMeta', { url: url });
         if (meta && meta.title) {
           document.getElementById('item-title').value = meta.title;

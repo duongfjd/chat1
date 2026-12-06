@@ -714,13 +714,13 @@
                 />
               </div>
               <div class="form-row">
-                <label class="form-label" for="cfg-secret-token">Secret Token (Lưu trong localStorage trình duyệt này)</label>
+                <label class="form-label" for="cfg-secret-token">Secret Token (Tùy chọn — để trống nếu mở trực tiếp không cần đăng nhập)</label>
                 <div class="input-with-btn">
                   <input
                     type="password"
                     id="cfg-secret-token"
                     class="form-input mono"
-                    placeholder="Nhập đúng SECRET_TOKEN đã đặt trong Script Properties"
+                    placeholder="Để trống nếu không đặt SECRET_TOKEN trên Apps Script"
                   />
                   <button type="button" id="btn-toggle-token" class="btn btn-ghost btn-sm">Hiện</button>
                 </div>
@@ -733,6 +733,18 @@
               </div>
               <div id="connection-test-result" class="connection-result" hidden></div>
             </form>
+
+            <div class="settings-block" style="margin-top: 14px;">
+              <h3 class="block-title">Mở nhanh trên thiết bị / trình duyệt khác (không cần gõ lại)</h3>
+              <p class="block-desc">
+                Tạo liên kết chứa cấu hình trong phần <code>#hash</code> (trình duyệt không gửi phần này lên máy chủ GitHub/Netlify). Lưu liên kết này vào <strong>Bookmark đồng bộ của Chrome/Safari</strong> — khi mở trên điện thoại hay máy khác, ứng dụng sẽ tự lưu kết nối, xóa hash khỏi thanh địa chỉ và tải dữ liệu ngay lập tức.
+              </p>
+              <div class="settings-btn-row">
+                <button type="button" id="btn-copy-magic-link" class="btn btn-secondary btn-sm">
+                  Sao chép Link kết nối đa thiết bị
+                </button>
+              </div>
+            </div>
           </div>
 
           <!-- Tab 2: Sao lưu, Import/Export & Trigger -->
@@ -815,16 +827,15 @@
               <h3>Sơ đồ kiến trúc</h3>
               <pre class="arch-diagram">Trình duyệt (HTML/CSS/JS + LocalStorage + Web Crypto AES-GCM)
    ⇅  HTTPS POST (text/plain;charset=utf-8, không preflight CORS)
-Google Apps Script Web App (Code.gs - kiểm tra SECRET_TOKEN)
+Google Apps Script Web App (Code.gs)
    ⇅
 Google Sheets (Items, Categories, Projects, Logs, Settings) + Google Drive (Files & Backups)</pre>
               <h3>Các bước thiết lập nhanh</h3>
               <ol>
                 <li>Tạo 1 Google Sheet mới trên Google Drive của bạn.</li>
                 <li>Vào menu <strong>Tiện ích mở rộng &rarr; Apps Script</strong>, dán nội dung file <code>Code.gs</code> và bấm Lưu.</li>
-                <li>Mở <strong>Cài đặt dự án (biểu tượng bánh răng) &rarr; Thuộc tính tập lệnh (Script Properties)</strong>, thêm khóa <code>SECRET_TOKEN</code> với một chuỗi bí mật bất kỳ.</li>
                 <li>Bấm <strong>Triển khai (Deploy) &rarr; Triển khai mới &rarr; Ứng dụng web</strong>: chọn thực thi với tư cách <em>Tôi (Me)</em> và quyền truy cập <em>Bất kỳ ai (Anyone)</em>.</li>
-                <li>Cấp quyền truy cập Sheet/Drive khi Google hỏi, sau đó sao chép URL Web App (<code>.../exec</code>) dán vào tab <strong>Kết nối API</strong> (hoặc file <code>config.js</code>).</li>
+                <li>Cấp quyền truy cập Sheet/Drive khi Google hỏi, sao chép URL Web App (<code>.../exec</code>) rồi dán vào <code>DEFAULT_API_URL</code> trong file <code>config.js</code> để mọi thiết bị tự động kết nối ngay khi mở.</li>
               </ol>
             </div>
           </div>

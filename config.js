@@ -1,12 +1,12 @@
 /**
  * Cấu hình tĩnh cho Kho Lưu Trữ Cá Nhân
- * Lưu ý bảo mật: KHÔNG lưu SECRET_TOKEN vào file này khi đẩy lên GitHub Pages công khai.
- * Secret Token sẽ được nhập trên giao diện web và chỉ lưu trong localStorage của trình duyệt bạn.
+ * Dán URL Web App của Google Apps Script vào DEFAULT_API_URL bên dưới:
+ * mọi thiết bị/trình duyệt mở trang web sẽ tự động kết nối và đồng bộ ngay lập tức.
  */
 window.APP_CONFIG = {
-  // Dán URL Web App của Google Apps Script vào đây sau khi Deploy (hoặc nhập trực tiếp trong mục Cài đặt trên web)
+  // Dán URL Web App của Google Apps Script vào đây sau khi Deploy
   // Ví dụ: "https://script.google.com/macros/s/AKfycbx.../exec"
-  DEFAULT_API_URL: "",
+  DEFAULT_API_URL: "https://script.google.com/macros/s/AKfycbxZkc7LHeSsIEnuT7BbngAJYa48muuqf0vU_Jol80Z2GqOUNqoJgDDB_KGDVUUIFSu4_g/exec",
 
   // Tên hiển thị ứng dụng
   APP_TITLE: "Kho Lưu Trữ Cá Nhân",

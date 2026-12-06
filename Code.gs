@@ -5,13 +5,14 @@
  * Cách cài đặt nhanh:
  * 1. Mở Google Sheet -> Tiện ích mở rộng (Extensions) -> Apps Script.
  * 2. Dán toàn bộ nội dung file này vào Code.gs và lưu lại.
- * 3. Vào Cài đặt dự án (Project Settings) -> Thuộc tính tập lệnh (Script Properties):
- *    - Thêm SECRET_TOKEN = <mã bí mật dài và khó đoán của bạn>
- *    - (Tùy chọn) Thêm READONLY_TOKEN = <mã chỉ xem nếu muốn chia sẻ công khai>
+ * 3. (Tùy chọn) Vào Project Settings -> Script Properties:
+ *    - Nếu muốn mở máy nào cũng vào thẳng: KHÔNG cần đặt SECRET_TOKEN.
+ *    - Nếu muốn khóa bảo vệ API: thêm SECRET_TOKEN = <mã bí mật của bạn>.
+ *    - (Tùy chọn) Thêm READONLY_TOKEN = <mã chỉ xem nếu muốn chia sẻ công khai>.
  * 4. Triển khai (Deploy) -> Triển khai mới (New deployment) -> Loại: Ứng dụng web (Web app)
  *    - Thực thi với tư cách (Execute as): Tôi (Me)
  *    - Ai có quyền truy cập (Who has access): Bất kỳ ai (Anyone)
- * 5. Sao chép URL Web App và dán vào file config.js (hoặc nhập trực tiếp trong Cài đặt UI).
+ * 5. Sao chép URL Web App và dán vào DEFAULT_API_URL trong file config.js.
  * ============================================================================
  */
 
@@ -221,18 +222,28 @@ function handleRequest_(action, token, payload) {
 
 /**
  * Xác thực token từ Script Properties
+ * Nếu chưa đặt SECRET_TOKEN: cho phép truy cập trực tiếp (mở thiết bị nào cũng thấy dữ liệu luôn).
+ * Nếu đã đặt SECRET_TOKEN: bắt buộc khớp SECRET_TOKEN hoặc READONLY_TOKEN.
  */
 function authenticate_(token, action) {
   var props = PropertiesService.getScriptProperties();
   var secretToken = props.getProperty('SECRET_TOKEN') || '';
   var readonlyToken = props.getProperty('READONLY_TOKEN') || '';
 
+  if (readonlyToken && token && constantTimeEquals_(token, readonlyToken)) {
+    var allowedReadonly = ['ping', 'getAll', 'getFilePreview'];
+    if (allowedReadonly.indexOf(action) === -1) {
+      return {
+        ok: false,
+        errorCode: 'FORBIDDEN_READONLY',
+        message: 'Chế độ chỉ xem không được phép thực hiện thao tác này.'
+      };
+    }
+    return { ok: true, mode: 'readonly' };
+  }
+
   if (!secretToken) {
-    return {
-      ok: false,
-      errorCode: 'MISSING_SERVER_TOKEN',
-      message: 'Chưa thiết lập SECRET_TOKEN trong Project Settings -> Script Properties của Apps Script.'
-    };
+    return { ok: true, mode: 'admin' };
   }
 
   if (!token || typeof token !== 'string') {
@@ -245,18 +256,6 @@ function authenticate_(token, action) {
 
   if (constantTimeEquals_(token, secretToken)) {
     return { ok: true, mode: 'admin' };
-  }
-
-  if (readonlyToken && constantTimeEquals_(token, readonlyToken)) {
-    var allowedReadonly = ['ping', 'getAll', 'getFilePreview'];
-    if (allowedReadonly.indexOf(action) === -1) {
-      return {
-        ok: false,
-        errorCode: 'FORBIDDEN_READONLY',
-        message: 'Chế độ chỉ xem không được phép thực hiện thao tác này.'
-      };
-    }
-    return { ok: true, mode: 'readonly' };
   }
 
   return {

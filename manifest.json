@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "Kho Lưu Trữ Cá Nhân",
+  "short_name": "Kho Cá Nhân",
+  "description": "Kho lưu trữ tri thức cá nhân, liên kết công việc, ghi chú Markdown, nhắc việc, tệp Google Drive và két tài khoản mã hóa AES-GCM.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0F172A",
+  "background_color": "#F8FAFC",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Kho Lưu Trữ Cá Nhân",
+  "description": "Kho lưu trữ tri thức cá nhân, liên kết công việc, ghi chú Markdown, nhắc việc, tệp Google Drive và két tài khoản mã hóa AES-GCM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kho Lưu Trữ Cá Nhân</title>
+    <meta
+      name="description"
+      content="Kho lưu trữ tri thức cá nhân, liên kết công việc, ghi chú Markdown, nhắc việc, tệp Google Drive và két tài khoản mã hóa AES-GCM."
+    />
+    <meta property="og:title" content="Kho Lưu Trữ Cá Nhân" />
+    <meta
+      property="og:description"
+      content="Kho lưu trữ tri thức cá nhân, liên kết công việc, ghi chú Markdown, nhắc việc, tệp Google Drive và két tài khoản mã hóa AES-GCM."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0F172A" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Kho Cá Nhân" />
+
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+    <script>
+      // Áp dụng giao diện Sáng/Tối ngay lập tức trước khi render để tránh chớp sáng
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('klv_v1_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script defer src="./config.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Lớp phủ mobile khi mở sidebar -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+      <!-- Thanh điều hướng bên trái -->
+      <aside id="sidebar" class="sidebar" aria-label="Điều hướng chính">
+        <div class="sidebar-header">
+          <a href="#dashboard" class="brand-mark" id="brand-home-link">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="7" y1="13" x2="13" y2="13"></line>
+                <line x1="7" y1="16" x2="17" y2="16"></line>
+              </svg>
+            </span>
+            <span class="brand-name">Kho Lưu Trữ</span>
+          </a>
+          <button
+            type="button"
+            id="btn-close-sidebar"
+            class="icon-btn mobile-only"
+            aria-label="Đóng thanh bên"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-scroll">
+          <div class="nav-group">
+            <div class="nav-group-label">Không gian làm việc</div>
+            <button type="button" class="nav-item" data-view="dashboard">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                  <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                  <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+                </svg>
+              </span>
+              <span class="nav-text">Tổng quan</span>
+            </button>
+            <button type="button" class="nav-item active" data-view="all">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+              </span>
+              <span class="nav-text">Tất cả mục</span>
+              <span class="nav-count tabular-nums" id="count-all">0</span>
+            </button>
+            <button type="button" class="nav-item" data-view="today">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </span>
+              <span class="nav-text">Việc hôm nay</span>
+              <span class="nav-count tabular-nums" id="count-today">0</span>
+            </button>
+            <button type="button" class="nav-item" data-view="pinned">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 17v5"></path>
+                  <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+                </svg>
+              </span>
+              <span class="nav-text">Đã ghim</span>
+              <span class="nav-count tabular-nums" id="count-pinned">0</span>
+            </button>
+            <button type="button" class="nav-item" data-view="favorite">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </span>
+              <span class="nav-text">Yêu thích</span>
+              <span class="nav-count tabular-nums" id="count-favorite">0</span>
+            </button>
+            <button type="button" class="nav-item" data-view="trash" id="nav-trash">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                  <path d="M10 11v6M14 11v6"></path>
+                </svg>
+              </span>
+              <span class="nav-text">Thùng rác</span>
+              <span class="nav-count tabular-nums" id="count-trash">0</span>
+            </button>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-label">Phân loại nội dung</div>
+            <button type="button" class="nav-item" data-type="link">
+              <span class="nav-text">Liên kết công việc</span>
+              <span class="nav-count tabular-nums" id="count-type-link">0</span>
+            </button>
+            <button type="button" class="nav-item" data-type="note">
+              <span class="nav-text">Ghi chú Markdown</span>
+              <span class="nav-count tabular-nums" id="count-type-note">0</span>
+            </button>
+            <button type="button" class="nav-item" data-type="file">
+              <span class="nav-text">Tệp Google Drive</span>
+              <span class="nav-count tabular-nums" id="count-type-file">0</span>
+            </button>
+            <button type="button" class="nav-item" data-type="task">
+              <span class="nav-text">Công việc & Nhắc hạn</span>
+              <span class="nav-count tabular-nums" id="count-type-task">0</span>
+            </button>
+            <button type="button" class="nav-item" data-type="account" id="nav-type-account">
+              <span class="nav-text">Tài khoản bảo mật</span>
+              <span class="nav-count tabular-nums" id="count-type-account">0</span>
+            </button>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-header">
+              <span class="nav-group-label">Danh mục</span>
+              <button type="button" class="tiny-link-btn" id="btn-manage-categories" title="Quản lý danh mục">
+                Quản lý
+              </button>
+            </div>
+            <div id="sidebar-categories" class="nav-sublist"></div>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-header">
+              <span class="nav-group-label">Dự án</span>
+              <button type="button" class="tiny-link-btn" id="btn-manage-projects" title="Quản lý dự án">
+                Quản lý
+              </button>
+            </div>
+            <div id="sidebar-projects" class="nav-sublist"></div>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-label">Thẻ phổ biến</div>
+            <div id="sidebar-tags" class="sidebar-tags"></div>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button type="button" class="sidebar-util-btn" id="btn-open-logs">
+            <span>Nhật ký thay đổi</span>
+          </button>
+          <button type="button" class="sidebar-util-btn" id="btn-open-settings">
+            <span>Cài đặt & Kết nối</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Vùng nội dung chính -->
+      <div class="main-column">
+        <!-- Thanh trên cùng 3 khu vực rõ ràng -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              id="btn-open-sidebar"
+              class="icon-btn mobile-only"
+              aria-label="Mở menu"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <h1 id="view-title" class="view-title">Tất cả mục</h1>
+          </div>
+
+          <div class="topbar-search">
+            <label for="search-input" class="sr-only">Tìm kiếm không dấu tiếng Việt</label>
+            <span class="search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Tìm tiêu đề, link, nội dung, thẻ... (nhấn /)"
+              autocomplete="off"
+            />
+            <button type="button" id="btn-clear-search" class="search-clear" hidden aria-label="Xóa tìm kiếm">
+              ✕
+            </button>
+            <button type="button" id="btn-open-palette" class="kbd-hint" title="Mở bảng lệnh (Ctrl+K)">
+              Ctrl+K
+            </button>
+          </div>
+
+          <div class="topbar-actions">
+            <button
+              type="button"
+              id="btn-pwa-install"
+              class="btn btn-ghost btn-sm"
+              hidden
+              title="Cài đặt ứng dụng lên thiết bị"
+            >
+              Cài ứng dụng
+            </button>
+            <button
+              type="button"
+              id="btn-sync-now"
+              class="btn btn-secondary btn-sm"
+              title="Đồng bộ với Google Sheets"
+            >
+              <span id="sync-btn-label">Đồng bộ</span>
+              <span id="queue-badge" class="queue-badge tabular-nums" hidden>0</span>
+            </button>
+            <button
+              type="button"
+              id="btn-theme-toggle"
+              class="icon-btn"
+              title="Chuyển giao diện Sáng / Tối"
+              aria-label="Chuyển giao diện Sáng / Tối"
+            >
+              <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden>
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+            <button type="button" id="btn-new-item" class="btn btn-primary btn-sm">
+              + Thêm mới
+            </button>
+          </div>
+        </header>
+
+        <!-- Khu vực thông báo trạng thái kết nối / Offline / Read-only -->
+        <div id="status-banners" class="status-banners"></div>
+
+        <!-- Nội dung chính -->
+        <main id="main-content" class="main-content">
+          <!-- 1. Chế độ Dashboard -->
+          <section id="dashboard-section" class="dashboard-section" hidden>
+            <div class="kpi-grid" id="dashboard-kpis"></div>
+
+            <div class="dashboard-split">
+              <div class="panel chart-panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Phân bố theo Danh mục</h2>
+                    <p class="panel-subtitle">Số lượng mục đang lưu trong từng danh mục</p>
+                  </div>
+                </div>
+                <div class="chart-wrap">
+                  <canvas id="category-chart" width="520" height="280"></canvas>
+                </div>
+                <div id="chart-legend" class="chart-legend"></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Dùng nhiều nhất</h2>
+                    <p class="panel-subtitle">Các liên kết và tài liệu mở thường xuyên</p>
+                  </div>
+                </div>
+                <div id="dashboard-top-used" class="compact-list"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Thêm gần đây</h2>
+                  <p class="panel-subtitle">Các mục mới cập nhật trong kho lưu trữ</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-dashboard-view-all">
+                  Xem toàn bộ danh sách
+                </button>
+              </div>
+              <div id="dashboard-recent" class="compact-list"></div>
+            </div>
+          </section>
+
+          <!-- 2. Chế độ Danh sách mục -->
+          <section id="items-section" class="items-section">
+            <!-- Thanh thêm nhanh (Quick Add) -->
+            <form id="quick-add-form" class="quick-add-bar" autocomplete="off">
+              <input
+                type="text"
+                id="quick-add-input"
+                class="quick-add-input"
+                placeholder="Thêm nhanh: dán URL bất kỳ, hoặc gõ 't: Việc cần làm' / 'n: Ghi chú nhanh' rồi nhấn Enter..."
+              />
+              <button type="submit" class="btn btn-secondary btn-sm">Lưu nhanh</button>
+            </form>
+
+            <!-- Thanh lọc & sắp xếp -->
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="segmented" role="group" aria-label="Lọc trạng thái công việc" id="task-filter-group">
+                  <button type="button" class="seg-btn active" data-task-filter="all">Tất cả</button>
+                  <button type="button" class="seg-btn" data-task-filter="today">Hôm nay</button>
+                  <button type="button" class="seg-btn" data-task-filter="week">Tuần này</button>
+                  <button type="button" class="seg-btn" data-task-filter="overdue">Quá hạn</button>
+                  <button type="button" class="seg-btn" data-task-filter="open">Chưa xong</button>
+                  <button type="button" class="seg-btn" data-task-filter="done">Đã xong</button>
+                </div>
+
+                <select id="filter-priority" class="select-sm" aria-label="Lọc theo mức độ ưu tiên">
+                  <option value="">Mọi ưu tiên</option>
+                  <option value="urgent">Khẩn cấp</option>
+                  <option value="high">Cao</option>
+                  <option value="medium">Trung bình</option>
+                  <option value="low">Thấp</option>
+                </select>
+
+                <button type="button" id="btn-reset-filters" class="btn btn-ghost btn-sm" hidden>
+                  Xóa bộ lọc
+                </button>
+              </div>
+
+              <div class="toolbar-actions">
+                <button type="button" id="btn-undo" class="btn btn-ghost btn-sm" hidden title="Hoàn tác thao tác gần nhất">
+                  Hoàn tác
+                </button>
+                <button type="button" id="btn-empty-trash" class="btn btn-danger btn-sm" hidden>
+                  Dọn sạch thùng rác
+                </button>
+                <select id="sort-select" class="select-sm" aria-label="Sắp xếp">
+                  <option value="custom">Mặc định (Ghim + Kéo thả)</option>
+                  <option value="newest">Mới nhất</option>
+                  <option value="clicks">Dùng nhiều nhất</option>
+                  <option value="alpha">Theo tên A - Z</option>
+                  <option value="priority">Ưu tiên cao nhất</option>
+                </select>
+                <div class="segmented" role="group" aria-label="Chế độ hiển thị">
+                  <button type="button" class="seg-btn active" data-layout="grid" title="Dạng lưới">Lưới</button>
+                  <button type="button" class="seg-btn" data-layout="list" title="Dạng danh sách">Danh sách</button>
+                  <button type="button" class="seg-btn" data-layout="table" title="Dạng bảng">Bảng</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Két tài khoản banner khi lọc xem tài khoản -->
+            <div id="vault-bar" class="vault-bar" hidden>
+              <div class="vault-bar-text">
+                <strong>Két tài khoản mã hóa AES-GCM:</strong>
+                <span id="vault-status-text">Đang khóa — dữ liệu mật khẩu được mã hóa trên trình duyệt.</span>
+              </div>
+              <div class="vault-bar-actions">
+                <button type="button" id="btn-vault-toggle" class="btn btn-secondary btn-sm">
+                  Mở khóa két
+                </button>
+              </div>
+            </div>
+
+            <!-- Vùng hiển thị danh sách mục -->
+            <div id="items-container" class="items-grid"></div>
+
+            <!-- Phân trang / Tải thêm -->
+            <div id="pagination-bar" class="pagination-bar" hidden>
+              <span id="pagination-info" class="pagination-info tabular-nums"></span>
+              <div class="pagination-controls">
+                <button type="button" id="btn-prev-page" class="btn btn-secondary btn-sm">Trang trước</button>
+                <button type="button" id="btn-next-page" class="btn btn-secondary btn-sm">Trang sau</button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ==================== CÁC HỘP THOẠI (MODALS) ==================== -->
+
+    <!-- 1. Modal Thêm / Sửa Mục -->
+    <div id="item-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="item-modal-title">
+      <div class="modal-card modal-lg">
+        <div class="modal-header">
+          <h2 id="item-modal-title" class="modal-title">Thêm mục mới</h2>
+          <button type="button" class="icon-btn modal-close" data-close-modal="item-modal" aria-label="Đóng">✕</button>
+        </div>
+        <form id="item-form" class="modal-body" autocomplete="off">
+          <input type="hidden" id="item-id" />
+
+          <div class="form-row">
+            <label class="form-label" for="item-type">Loại mục</label>
+            <div class="segmented type-selector" id="item-type-selector" role="group">
+              <button type="button" class="seg-btn active" data-item-type="link">Liên kết</button>
+              <button type="button" class="seg-btn" data-item-type="note">Ghi chú</button>
+              <button type="button" class="seg-btn" data-item-type="file">Tệp Drive</button>
+              <button type="button" class="seg-btn" data-item-type="task">Công việc</button>
+              <button type="button" class="seg-btn" data-item-type="account">Tài khoản</button>
+            </div>
+            <input type="hidden" id="item-type" value="link" />
+          </div>
+
+          <!-- Trường URL (cho Link, File, Account) -->
+          <div class="form-row" id="field-url-wrap">
+            <label class="form-label" for="item-url">Đường dẫn (URL)</label>
+            <div class="input-with-btn">
+              <input
+                type="url"
+                id="item-url"
+                class="form-input"
+                placeholder="https://example.com/..."
+              />
+              <button type="button" id="btn-fetch-meta" class="btn btn-secondary btn-sm">
+                Lấy tiêu đề
+              </button>
+            </div>
+            <div id="duplicate-url-warning" class="inline-warning" hidden></div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="item-title">Tiêu đề <span class="req">*</span></label>
+            <input type="text" id="item-title" class="form-input" required placeholder="Nhập tiêu đề dễ nhớ..." />
+          </div>
+
+          <!-- Trường riêng cho Upload File Google Drive -->
+          <div class="form-row" id="field-file-wrap" hidden>
+            <label class="form-label">Tải tệp lên Google Drive</label>
+            <div id="file-dropzone" class="file-dropzone">
+              <input type="file" id="item-file-input" class="file-input-hidden" />
+              <p class="dropzone-title">Kéo thả tệp vào đây hoặc <button type="button" id="btn-choose-file" class="inline-link">chọn tệp từ máy</button></p>
+              <p class="dropzone-hint">Hỗ trợ ảnh, PDF, tài liệu (tối đa 20MB qua Apps Script). File lưu vào thư mục riêng trên Google Drive của bạn.</p>
+              <div id="selected-file-info" class="selected-file-info" hidden></div>
+            </div>
+            <input type="hidden" id="item-drive-file-id" />
+          </div>
+
+          <!-- Trường riêng cho Task -->
+          <div class="form-grid-2" id="field-task-wrap" hidden>
+            <div class="form-row">
+              <label class="form-label" for="item-due-date">Hạn hoàn thành</label>
+              <input type="date" id="item-due-date" class="form-input" />
+            </div>
+            <div class="form-row">
+              <label class="form-label" for="item-status">Trạng thái</label>
+              <select id="item-status" class="form-input">
+                <option value="todo">Cần làm (Todo)</option>
+                <option value="doing">Đang làm (Doing)</option>
+                <option value="done">Hoàn thành (Done)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Trường riêng cho Tài khoản mã hóa -->
+          <div id="field-account-wrap" class="account-box" hidden>
+            <div class="account-box-note">
+              Thông tin đăng nhập được mã hóa bằng <strong>AES-GCM (256-bit)</strong> ngay trên trình duyệt bằng Master Password trước khi lưu lên Google Sheets.
+            </div>
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label class="form-label" for="acc-username">Tên đăng nhập / Email</label>
+                <input type="text" id="acc-username" class="form-input mono" placeholder="user@example.com" />
+              </div>
+              <div class="form-row">
+                <label class="form-label" for="acc-password">Mật khẩu</label>
+                <div class="input-with-btn">
+                  <input type="password" id="acc-password" class="form-input mono" placeholder="Nhập hoặc tạo mật khẩu..." />
+                  <button type="button" id="btn-toggle-acc-pass" class="btn btn-ghost btn-sm">Hiện</button>
+                  <button type="button" id="btn-gen-pass" class="btn btn-secondary btn-sm">Tạo</button>
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <label class="form-label" for="acc-secret">Mã khôi phục / 2FA / Ghi chú mật</label>
+              <textarea id="acc-secret" class="form-input mono" rows="2" placeholder="Tùy chọn: mã 2FA dự phòng hoặc ghi chú riêng tư..."></textarea>
+            </div>
+          </div>
+
+          <!-- Nội dung / Ghi chú Markdown -->
+          <div class="form-row" id="field-content-wrap">
+            <div class="label-between">
+              <label class="form-label" for="item-content" id="item-content-label">Nội dung / Ghi chú (Hỗ trợ Markdown)</label>
+              <div class="md-tabs" id="md-editor-tabs">
+                <button type="button" class="tiny-tab active" data-md-tab="write">Viết</button>
+                <button type="button" class="tiny-tab" data-md-tab="preview">Xem trước</button>
+              </div>
+            </div>
+            <div class="md-toolbar" id="md-toolbar">
+              <button type="button" data-md-insert="**chữ đậm**" title="In đậm">B</button>
+              <button type="button" data-md-insert="*chữ nghiêng*" title="In nghiêng">I</button>
+              <button type="button" data-md-insert="## Tiêu đề" title="Tiêu đề">H2</button>
+              <button type="button" data-md-insert="- Mục danh sách" title="Danh sách">• List</button>
+              <button type="button" data-md-insert="- [ ] Việc cần làm" title="Checklist">☑ Check</button>
+              <button type="button" data-md-insert="`mã lệnh`" title="Code inline">Code</button>
+            </div>
+            <textarea
+              id="item-content"
+              class="form-input md-textarea"
+              rows="6"
+              placeholder="Ghi chú chi tiết, mô tả, checklist (- [ ] ...) hoặc đoạn code..."
+            ></textarea>
+            <div id="md-preview-box" class="md-preview-box markdown-body" hidden></div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-row">
+              <label class="form-label" for="item-category">Danh mục</label>
+              <select id="item-category" class="form-input"></select>
+            </div>
+            <div class="form-row">
+              <label class="form-label" for="item-project">Dự án</label>
+              <select id="item-project" class="form-input"></select>
+            </div>
+            <div class="form-row">
+              <label class="form-label" for="item-priority">Độ ưu tiên</label>
+              <select id="item-priority" class="form-input">
+                <option value="low">Thấp</option>
+                <option value="medium" selected>Trung bình</option>
+                <option value="high">Cao</option>
+                <option value="urgent">Khẩn cấp</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="item-tags">Thẻ (cách nhau bởi dấu phẩy)</label>
+            <input type="text" id="item-tags" class="form-input" list="tags-datalist" placeholder="react, tai-lieu, hop-dong..." />
+            <datalist id="tags-datalist"></datalist>
+          </div>
+
+          <div class="form-checks">
+            <label class="check-label">
+              <input type="checkbox" id="item-pinned" />
+              <span>Ghim lên đầu danh sách</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="item-favorite" />
+              <span>Đánh dấu yêu thích</span>
+            </label>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-ghost" data-close-modal="item-modal">Hủy</button>
+            <button type="submit" id="btn-save-item" class="btn btn-primary">Lưu mục</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 2. Modal Xem chi tiết / Xem trước File / Giải mã Tài khoản -->
+    <div id="detail-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+      <div class="modal-card modal-lg">
+        <div class="modal-header">
+          <div>
+            <div id="detail-kicker" class="detail-kicker"></div>
+            <h2 id="detail-modal-title" class="modal-title">Chi tiết mục</h2>
+          </div>
+          <button type="button" class="icon-btn modal-close" data-close-modal="detail-modal" aria-label="Đóng">✕</button>
+        </div>
+        <div id="detail-modal-body" class="modal-body"></div>
+        <div class="modal-footer" id="detail-modal-footer"></div>
+      </div>
+    </div>
+
+    <!-- 3. Modal Master Password (Két mã hóa AES-GCM) -->
+    <div id="vault-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="vault-modal-title">
+      <div class="modal-card modal-sm">
+        <div class="modal-header">
+          <h2 id="vault-modal-title" class="modal-title">Mở khóa Két Tài Khoản</h2>
+          <button type="button" class="icon-btn modal-close" data-close-modal="vault-modal" aria-label="Đóng">✕</button>
+        </div>
+        <form id="vault-form" class="modal-body" autocomplete="off">
+          <p class="modal-desc" id="vault-modal-desc">
+            Nhập Master Password để mã hóa và giải mã mật khẩu ngay trên trình duyệt. Khóa này không bao giờ gửi lên Google Sheets.
+          </p>
+          <div class="form-row">
+            <label class="form-label" for="vault-master-input">Master Password</label>
+            <input type="password" id="vault-master-input" class="form-input" required minlength="4" placeholder="Nhập Master Password..." />
+          </div>
+          <div class="form-row" id="vault-confirm-wrap" hidden>
+            <label class="form-label" for="vault-master-confirm">Xác nhận Master Password</label>
+            <input type="password" id="vault-master-confirm" class="form-input" placeholder="Nhập lại Master Password..." />
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-ghost" data-close-modal="vault-modal">Đóng</button>
+            <button type="submit" class="btn btn-primary">Xác nhận</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 4. Modal Quản lý Danh mục & Dự án -->
+    <div id="taxonomy-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="taxonomy-modal-title">
+      <div class="modal-card modal-md">
+        <div class="modal-header">
+          <h2 id="taxonomy-modal-title" class="modal-title">Quản lý Danh mục & Dự án</h2>
+          <button type="button" class="icon-btn modal-close" data-close-modal="taxonomy-modal" aria-label="Đóng">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="segmented" style="margin-bottom: 16px;">
+            <button type="button" class="seg-btn active" data-tax-tab="categories">Danh mục</button>
+            <button type="button" class="seg-btn" data-tax-tab="projects">Dự án</button>
+          </div>
+
+          <form id="taxonomy-form" class="taxonomy-form" autocomplete="off">
+            <input type="hidden" id="tax-edit-id" />
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label class="form-label" for="tax-name">Tên</label>
+                <input type="text" id="tax-name" class="form-input" required placeholder="Ví dụ: Tài liệu kỹ thuật" />
+              </div>
+              <div class="form-row">
+                <label class="form-label" for="tax-color">Màu nhận diện</label>
+                <input type="color" id="tax-color" class="form-input color-input" value="#2563EB" />
+              </div>
+            </div>
+            <div class="form-row" id="tax-desc-wrap" hidden>
+              <label class="form-label" for="tax-desc">Mô tả dự án</label>
+              <input type="text" id="tax-desc" class="form-input" placeholder="Mô tả ngắn..." />
+            </div>
+            <div class="tax-form-actions">
+              <button type="button" id="btn-tax-cancel-edit" class="btn btn-ghost btn-sm" hidden>Hủy sửa</button>
+              <button type="submit" class="btn btn-primary btn-sm" id="btn-tax-save">Thêm mới</button>
+            </div>
+          </form>
+
+          <div id="taxonomy-list" class="taxonomy-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Modal Cài đặt, Sao lưu, Bookmarklet, Chia sẻ & Hướng dẫn -->
+    <div id="settings-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-card modal-lg">
+        <div class="modal-header">
+          <h2 id="settings-modal-title" class="modal-title">Cài đặt & Đồng bộ Google Sheets</h2>
+          <button type="button" class="icon-btn modal-close" data-close-modal="settings-modal" aria-label="Đóng">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="settings-tabs">
+            <button type="button" class="seg-btn active" data-settings-tab="connection">Kết nối API</button>
+            <button type="button" class="seg-btn" data-settings-tab="backup">Sao lưu & Tự động</button>
+            <button type="button" class="seg-btn" data-settings-tab="share">Chia sẻ & Bookmarklet</button>
+            <button type="button" class="seg-btn" data-settings-tab="guide">Hướng dẫn cài đặt</button>
+          </div>
+
+          <!-- Tab 1: Kết nối Apps Script -->
+          <div class="settings-pane" data-settings-pane="connection">
+            <form id="connection-form" autocomplete="off">
+              <div class="form-row">
+                <label class="form-label" for="cfg-api-url">URL Web App của Google Apps Script</label>
+                <input
+                  type="url"
+                  id="cfg-api-url"
+                  class="form-input mono"
+                  placeholder="https://script.google.com/macros/s/.../exec"
+                />
+              </div>
+              <div class="form-row">
+                <label class="form-label" for="cfg-secret-token">Secret Token (Lưu trong localStorage trình duyệt này)</label>
+                <div class="input-with-btn">
+                  <input
+                    type="password"
+                    id="cfg-secret-token"
+                    class="form-input mono"
+                    placeholder="Nhập đúng SECRET_TOKEN đã đặt trong Script Properties"
+                  />
+                  <button type="button" id="btn-toggle-token" class="btn btn-ghost btn-sm">Hiện</button>
+                </div>
+              </div>
+              <div class="settings-btn-row">
+                <button type="button" id="btn-test-connection" class="btn btn-secondary">Kiểm tra kết nối</button>
+                <button type="submit" class="btn btn-primary">Lưu & Đồng bộ dữ liệu</button>
+                <button type="button" id="btn-seed-demo" class="btn btn-ghost">Tạo dữ liệu mẫu dùng thử</button>
+                <button type="button" id="btn-clear-local" class="btn btn-danger">Xóa cache cục bộ</button>
+              </div>
+              <div id="connection-test-result" class="connection-result" hidden></div>
+            </form>
+          </div>
+
+          <!-- Tab 2: Sao lưu, Import/Export & Trigger -->
+          <div class="settings-pane" data-settings-pane="backup" hidden>
+            <div class="settings-block">
+              <h3 class="block-title">Sao lưu Google Sheet lên Google Drive</h3>
+              <p class="block-desc">Tạo bản sao toàn bộ bảng tính sang thư mục Backup trên Google Drive chỉ với 1 lần bấm.</p>
+              <div class="settings-btn-row">
+                <button type="button" id="btn-backup-now" class="btn btn-primary btn-sm">Sao lưu lên Drive ngay</button>
+                <span id="last-backup-label" class="muted-meta"></span>
+              </div>
+            </div>
+
+            <div class="settings-block">
+              <h3 class="block-title">Tự động hóa (Apps Script Triggers)</h3>
+              <div class="form-row">
+                <label class="form-label" for="cfg-reminder-email">Email nhận nhắc việc hàng ngày (07:00 sáng)</label>
+                <input type="email" id="cfg-reminder-email" class="form-input" placeholder="Để trống sẽ dùng email chủ Google Sheet" />
+              </div>
+              <div class="form-checks">
+                <label class="check-label">
+                  <input type="checkbox" id="cfg-trigger-daily" />
+                  <span>Bật email nhắc việc quá hạn & đến hạn hôm nay (hàng ngày)</span>
+                </label>
+                <label class="check-label">
+                  <input type="checkbox" id="cfg-trigger-weekly" />
+                  <span>Bật tự động sao lưu Google Sheet lên Drive (Chủ nhật hàng tuần)</span>
+                </label>
+              </div>
+              <div class="settings-btn-row" style="margin-top: 10px;">
+                <button type="button" id="btn-save-triggers" class="btn btn-secondary btn-sm">Cập nhật Trigger</button>
+                <button type="button" id="btn-send-test-email" class="btn btn-ghost btn-sm">Gửi email nhắc việc thử</button>
+              </div>
+            </div>
+
+            <div class="settings-block">
+              <h3 class="block-title">Xuất / Nhập dữ liệu (JSON & CSV)</h3>
+              <div class="settings-btn-row">
+                <button type="button" id="btn-export-json" class="btn btn-secondary btn-sm">Xuất JSON</button>
+                <button type="button" id="btn-export-csv" class="btn btn-secondary btn-sm">Xuất CSV (Excel)</button>
+                <label class="btn btn-secondary btn-sm file-btn-label">
+                  Nhập JSON / CSV
+                  <input type="file" id="import-file-input" accept=".json,.csv" hidden />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Chia sẻ Read-only & Bookmarklet -->
+          <div class="settings-pane" data-settings-pane="share" hidden>
+            <div class="settings-block">
+              <h3 class="block-title">Chia sẻ chế độ chỉ xem (Read-Only)</h3>
+              <p class="block-desc">
+                Đặt thêm thuộc tính <code>READONLY_TOKEN</code> trong Script Properties của Apps Script. Người mở liên kết chia sẻ sẽ chỉ xem được các mục công khai; toàn bộ mật khẩu (Tài khoản) và quyền chỉnh sửa bị chặn ở cả backend lẫn frontend.
+              </p>
+              <div class="form-row">
+                <label class="form-label" for="cfg-readonly-token">Read-Only Token của bạn</label>
+                <div class="input-with-btn">
+                  <input type="text" id="cfg-readonly-token" class="form-input mono" placeholder="Nhập READONLY_TOKEN đã cài trên Apps Script..." />
+                  <button type="button" id="btn-copy-share-link" class="btn btn-primary btn-sm">Sao chép link chỉ xem</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-block">
+              <h3 class="block-title">Bookmarklet lưu nhanh từ mọi trang web</h3>
+              <p class="block-desc">
+                Kéo nút bên dưới thả lên thanh Dấu trang (Bookmarks Bar) của trình duyệt. Khi đang đọc bất kỳ trang web nào, bấm vào dấu trang đó để lưu ngay vào kho.
+              </p>
+              <div class="bookmarklet-box">
+                <a id="bookmarklet-link" href="#" class="btn btn-secondary btn-sm">+ Lưu vào Kho</a>
+                <button type="button" id="btn-copy-bookmarklet" class="btn btn-ghost btn-sm">Sao chép mã JS</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Hướng dẫn kiến trúc & cài đặt -->
+          <div class="settings-pane" data-settings-pane="guide" hidden>
+            <div class="guide-prose">
+              <h3>Sơ đồ kiến trúc</h3>
+              <pre class="arch-diagram">Trình duyệt (HTML/CSS/JS + LocalStorage + Web Crypto AES-GCM)
+   ⇅  HTTPS POST (text/plain;charset=utf-8, không preflight CORS)
+Google Apps Script Web App (Code.gs - kiểm tra SECRET_TOKEN)
+   ⇅
+Google Sheets (Items, Categories, Projects, Logs, Settings) + Google Drive (Files & Backups)</pre>
+              <h3>Các bước thiết lập nhanh</h3>
+              <ol>
+                <li>Tạo 1 Google Sheet mới trên Google Drive của bạn.</li>
+                <li>Vào menu <strong>Tiện ích mở rộng &rarr; Apps Script</strong>, dán nội dung file <code>Code.gs</code> và bấm Lưu.</li>
+                <li>Mở <strong>Cài đặt dự án (biểu tượng bánh răng) &rarr; Thuộc tính tập lệnh (Script Properties)</strong>, thêm khóa <code>SECRET_TOKEN</code> với một chuỗi bí mật bất kỳ.</li>
+                <li>Bấm <strong>Triển khai (Deploy) &rarr; Triển khai mới &rarr; Ứng dụng web</strong>: chọn thực thi với tư cách <em>Tôi (Me)</em> và quyền truy cập <em>Bất kỳ ai (Anyone)</em>.</li>
+                <li>Cấp quyền truy cập Sheet/Drive khi Google hỏi, sau đó sao chép URL Web App (<code>.../exec</code>) dán vào tab <strong>Kết nối API</strong> (hoặc file <code>config.js</code>).</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Modal Nhật ký thay đổi (Logs) -->
+    <div id="logs-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="logs-modal-title">
+      <div class="modal-card modal-md">
+        <div class="modal-header">
+          <h2 id="logs-modal-title" class="modal-title">Nhật ký thay đổi</h2>
+          <button type="button" class="icon-btn modal-close" data-close-modal="logs-modal" aria-label="Đóng">✕</button>
+        </div>
+        <div class="modal-body">
+          <div id="logs-list" class="logs-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Command Palette (Ctrl+K) -->
+    <div id="palette-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-label="Bảng lệnh nhanh">
+      <div class="modal-card modal-palette">
+        <div class="palette-search-wrap">
+          <input
+            type="text"
+            id="palette-input"
+            class="palette-input"
+            placeholder="Gõ tên mục, lệnh (Thêm mới, Đồng bộ, Tối/Sáng, Sao lưu...) hoặc danh mục..."
+            autocomplete="off"
+          />
+          <span class="kbd-hint">ESC</span>
+        </div>
+        <div id="palette-results" class="palette-results"></div>
+      </div>
+    </div>
+
+    <!-- 8. Hộp thoại xác nhận tùy chỉnh (thay thế window.confirm) -->
+    <div id="confirm-modal" class="modal-overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="modal-card modal-sm">
+        <div class="modal-header">
+          <h2 id="confirm-title" class="modal-title">Xác nhận</h2>
+          <button type="button" class="icon-btn modal-close" data-close-modal="confirm-modal" aria-label="Đóng">✕</button>
+        </div>
+        <div class="modal-body">
+          <p id="confirm-message" class="modal-desc"></p>
+          <div class="modal-footer">
+            <button type="button" id="btn-confirm-cancel" class="btn btn-ghost">Hủy</button>
+            <button type="button" id="btn-confirm-ok" class="btn btn-danger">Đồng ý</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Khu vực Toast thông báo -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Nút thêm mới nổi trên di động -->
+    <button type="button" id="mobile-fab-add" class="mobile-fab" aria-label="Thêm mục mới">
+      +
+    </button>
+  </body>
+</html>

@@ -1,7 +1,8 @@
 /**
  * Service Worker cho Kho Lưu Trữ Cá Nhân (PWA & Offline App Shell)
+ * Chiến lược Network-First cho app shell để luôn nhận bản cập nhật mới nhất của config.js & app.js
  */
-const CACHE_NAME = 'klv-shell-v1';
+const CACHE_NAME = 'klv-shell-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -45,33 +46,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Điều hướng HTML: Network-first, fallback cache
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
-          return res;
-        })
-        .catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
-
-  // Tài nguyên tĩnh nội bộ: Stale-While-Revalidate
+  // Luôn ưu tiên lấy từ mạng (Network-first) để config.js & app.js không bị cache cũ
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(req)
+      .then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req).then((cached) => cached || (req.mode === 'navigate' ? caches.match('./index.html') : undefined)))
   );
 });

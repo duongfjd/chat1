@@ -132,6 +132,16 @@
     if (state.apiUrl && state.isOnline) {
       syncFromServer(true);
     }
+
+    // Tự đồng bộ nhẹ khi quay lại tab (giúp đồng bộ giữa nhiều máy/trình duyệt)
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && state.apiUrl && state.isOnline && !state.isSyncing) {
+        var last = Number(safeGetStorage(STORAGE_KEYS.LAST_SYNC + '_ms') || 0);
+        if (Date.now() - last > 15000) {
+          syncFromServer(true);
+        }
+      }
+    });
   }
 
   function loadLocalState() {
@@ -312,6 +322,7 @@
       }
 
       safeSetStorage(STORAGE_KEYS.LAST_SYNC, new Date().toISOString());
+      safeSetStorage(STORAGE_KEYS.LAST_SYNC + '_ms', String(Date.now()));
       persistLocalState();
       renderAll();
 
@@ -343,16 +354,14 @@
     if (state.isReadOnly) return Promise.resolve();
 
     if (!state.apiUrl || !navigator.onLine) {
-      if (state.apiUrl) {
-        state.syncQueue.push({
-          id: genId('op'),
-          action: action,
-          payload: payload,
-          queuedAt: new Date().toISOString()
-        });
-        persistLocalState();
-        renderSyncButtonState();
-      }
+      state.syncQueue.push({
+        id: genId('op'),
+        action: action,
+        payload: payload,
+        queuedAt: new Date().toISOString()
+      });
+      persistLocalState();
+      renderSyncButtonState();
       return Promise.resolve({ queued: true });
     }
 

@@ -49,6 +49,7 @@
     <script defer src="./app.js"></script>
     <script defer src="./utilities.js"></script>
     <script defer src="./entertainment.js"></script>
+    <script defer src="./games.js"></script>
   </head>
   <body>
     <div id="app" class="app-shell">
@@ -473,13 +474,20 @@
         <div class="modal-header"><div><div class="fun-kicker">NGHỈ MỘT CHÚT NHÉ</div><h2 id="fun-title" class="modal-title">Góc giải trí ✨</h2></div><button type="button" class="icon-btn" id="btn-close-fun" aria-label="Đóng góc giải trí">✕</button></div>
         <div class="modal-body fun-body">
           <div class="fun-intro"><div><h3>Mỗi lần bấm, một bất ngờ.</h3><p>Ảnh đáng yêu, khám phá Pokémon và thử sức với câu đố vui.</p></div><span aria-hidden="true">✳</span></div>
+          <div class="games-heading"><div><span class="fun-tag">CHƠI NGAY · KHÔNG CẦN MẠNG</span><h3>Thử thách nhỏ 🎮</h3></div><span>3 trò chơi</span></div>
+          <div class="games-grid">
+            <section class="fun-card game-card"><div class="fun-card-heading"><div><span class="fun-tag">HAI NGƯỜI CHƠI</span><h3>Cờ ca-rô 3 × 3</h3></div><span aria-hidden="true">⭕</span></div><p id="game-tic-status" class="game-status" aria-live="polite">Lượt của X — chọn một ô.</p><div id="game-tic-board" class="game-tic-board" aria-label="Bàn cờ ca-rô"></div><button id="game-tic-reset" type="button" class="btn btn-secondary btn-sm game-reset">Chơi ván mới ↻</button></section>
+            <section class="fun-card game-card"><div class="fun-card-heading"><div><span class="fun-tag">LUYỆN TRÍ NHỚ</span><h3>Lật hình tìm cặp</h3></div><span aria-hidden="true">🧩</span></div><p id="game-memory-status" class="game-status" aria-live="polite">Tìm 6 cặp hình giống nhau.</p><div id="game-memory-board" class="game-memory-board" aria-label="Bàn chơi tìm cặp"></div><button id="game-memory-reset" type="button" class="btn btn-secondary btn-sm game-reset">Xáo lại ↻</button></section>
+            <section class="fun-card game-card"><div class="fun-card-heading"><div><span class="fun-tag">THỬ TÀI SUY LUẬN</span><h3>Đoán con số</h3></div><span aria-hidden="true">🎯</span></div><p class="game-status">Tôi đã chọn một số từ 1 đến 100. Bạn đoán được không?</p><form id="game-guess-form" class="game-guess-form"><label for="game-guess-input" class="sr-only">Số bạn đoán từ 1 đến 100</label><input class="form-input" id="game-guess-input" type="number" min="1" max="100" required placeholder="Nhập số 1–100"><button class="btn btn-primary btn-sm" type="submit">Đoán</button></form><p id="game-guess-status" class="game-guess-status" aria-live="polite">Sẵn sàng? Hãy thử một số.</p><button id="game-guess-reset" type="button" class="btn btn-secondary btn-sm game-reset">Số mới ↻</button></section>
+          </div>
+          <div class="games-heading"><div><span class="fun-tag">KHÁM PHÁ TỪ INTERNET</span><h3>Thêm chút bất ngờ ✨</h3></div></div>
           <div class="fun-grid">
             <section class="fun-card"><div class="fun-card-heading"><div><span class="fun-tag">GÓC ĐÁNG YÊU</span><h3>Ảnh cún ngẫu nhiên</h3></div><span aria-hidden="true">🐶</span></div><div class="fun-image-box"><img id="fun-dog-image" alt="Ảnh chú chó ngẫu nhiên" hidden><p id="fun-dog-status" aria-live="polite">Bấm nút để gặp một người bạn bốn chân.</p></div><button type="button" class="btn btn-secondary btn-sm fun-button" id="fun-dog-button">Xem ảnh cún ↗</button><small>Nguồn: <a href="https://dog.ceo/dog-api/" target="_blank" rel="noopener noreferrer">Dog CEO</a></small></section>
             <section class="fun-card"><div class="fun-card-heading"><div><span class="fun-tag">GÓC ĐÁNG YÊU</span><h3>Ảnh cáo ngẫu nhiên</h3></div><span aria-hidden="true">🦊</span></div><div class="fun-image-box"><img id="fun-fox-image" alt="Ảnh chú cáo ngẫu nhiên" hidden><p id="fun-fox-status" aria-live="polite">Một chú cáo đang chờ bạn khám phá.</p></div><button type="button" class="btn btn-secondary btn-sm fun-button" id="fun-fox-button">Xem ảnh cáo ↗</button><small>Nguồn: <a href="https://randomfox.ca/" target="_blank" rel="noopener noreferrer">RandomFox</a></small></section>
             <section class="fun-card"><div class="fun-card-heading"><div><span class="fun-tag">KHÁM PHÁ</span><h3>Pokémon bất ngờ</h3></div><span aria-hidden="true">⚡</span></div><div class="fun-pokemon-box"><img id="fun-pokemon-image" alt="Hình Pokémon" hidden><div><strong id="fun-pokemon-name">Bạn sẽ gặp ai?</strong><p id="fun-pokemon-status" aria-live="polite">Khám phá 151 Pokémon đầu tiên.</p></div></div><button type="button" class="btn btn-secondary btn-sm fun-button" id="fun-pokemon-button">Khám phá Pokémon ↗</button><small>Nguồn: <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">PokéAPI</a></small></section>
             <section class="fun-card"><div class="fun-card-heading"><div><span class="fun-tag">THỬ THÁCH NHANH</span><h3>Đố vui kiến thức</h3></div><span aria-hidden="true">💡</span></div><div class="fun-quiz"><p id="fun-quiz-question" aria-live="polite">Câu hỏi tiếng Anh, mỗi lần một thử thách mới.</p><div id="fun-quiz-answers" class="fun-quiz-answers"></div><p id="fun-quiz-result" aria-live="polite"></p></div><button type="button" class="btn btn-secondary btn-sm fun-button" id="fun-quiz-button">Lấy câu hỏi ↗</button><small>Nguồn: <a href="https://opentdb.com/" target="_blank" rel="noopener noreferrer">Open Trivia DB</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></small></section>
           </div>
-          <p class="fun-privacy">Nội dung được tải từ dịch vụ bên ngoài khi bạn bấm; cần kết nối Internet.</p>
+          <p class="fun-privacy">Các trò chơi ở trên chạy tại trình duyệt. Ảnh, Pokémon và câu đố cần Internet và được tải khi bạn bấm.</p>
         </div>
       </div>
     </div>

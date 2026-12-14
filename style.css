@@ -2089,3 +2089,14 @@ html.dark .topbar-fun { background: #40315e; color: #f1e8ff; border-color: #5e4b
   .view-title { min-width: 0; }
 }
 @media (max-width: 380px) { #btn-sync-now { padding-left: 7px; padding-right: 7px; } }
+
+/* Trò chơi nhanh, chạy ngay trong trình duyệt */
+.games-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 6px 0 0; }
+.games-heading h3 { margin: 3px 0 0; font-size: 19px; letter-spacing: -.03em; }.games-heading > span { font-size: 12px; color: var(--text-muted); }
+.games-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.game-card { align-items: stretch; }.game-status { min-height: 38px; margin: 0 0 12px; color: var(--text-secondary); font-size: 13px; line-height: 1.5; }.game-reset { align-self: flex-start; margin-top: auto; }
+.game-tic-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: min(100%, 174px); margin: 0 auto 16px; }.game-tic-cell { aspect-ratio: 1; border: 1px solid var(--border-hairline); border-radius: 9px; background: var(--bg-subtle); color: var(--text-primary); font-size: 26px; font-weight: 700; cursor: pointer; }.game-tic-cell:hover { border-color: var(--accent); }.game-tic-cell.game-x { color: #526ac5; }.game-tic-cell.game-o { color: #c2597e; }.game-tic-cell.game-winning { background: var(--success-soft); border-color: var(--success); }
+.game-memory-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; width: min(100%, 220px); margin: 0 auto 16px; }.game-memory-card { aspect-ratio: 1; border: 1px solid var(--border-hairline); border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-size: 20px; font-weight: 700; cursor: pointer; }.game-memory-card.is-revealed { background: var(--bg-subtle); }.game-memory-card.is-matched { opacity: .75; border-color: var(--success); cursor: default; }
+.game-guess-form { display: flex; gap: 6px; }.game-guess-form input { min-width: 0; width: 100%; }.game-guess-status { min-height: 48px; margin: 12px 0; color: var(--text-secondary); font-size: 13px; }
+@media (max-width: 800px) { .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .games-grid { grid-template-columns: 1fr; }.game-status { min-height: auto; }.game-card { min-height: 0; }.game-reset { margin-top: 0; } }

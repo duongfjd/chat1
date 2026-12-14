@@ -1308,6 +1308,16 @@
     var filtered = getFilteredItems();
     var isTrash = state.view === 'trash';
 
+    var showWelcome = state.view === 'all' && !state.filterType && !state.filterCategory && !state.filterProject && !state.filterTag && !state.searchQuery.trim() && !state.filterPriority && state.filterTaskState === 'all';
+    document.getElementById('workspace-welcome').hidden = !showWelcome;
+    document.getElementById('workspace-shortcuts').hidden = !showWelcome;
+    document.getElementById('welcome-add').hidden = state.isReadOnly;
+    ['all', 'today', 'pinned', 'favorite'].forEach(function (key) {
+      setText('shortcut-count-' + key, document.getElementById('count-' + key).textContent);
+    });
+    setText('workspace-list-title', isTrash ? 'Thùng rác' : (showWelcome ? 'Danh sách lưu trữ' : 'Kết quả hiện tại'));
+    setText('workspace-result-count', filtered.length + ' mục');
+
     document.getElementById('quick-add-form').hidden = isTrash || state.isReadOnly;
     document.getElementById('btn-empty-trash').hidden = !isTrash || filtered.length === 0 || state.isReadOnly;
     document.getElementById('btn-undo').hidden = state.undoStack.length === 0 || state.isReadOnly;
@@ -2555,6 +2565,17 @@
     document.getElementById('btn-dashboard-view-all').addEventListener('click', function () {
       state.view = 'all';
       renderAll();
+    });
+    document.getElementById('welcome-add').addEventListener('click', function () { openItemModal(); });
+    document.getElementById('welcome-dashboard').addEventListener('click', function () {
+      state.view = 'dashboard';
+      renderAll();
+    });
+    document.querySelectorAll('[data-shortcut]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var target = document.querySelector('.nav-item[data-view="' + button.getAttribute('data-shortcut') + '"]');
+        if (target) target.click();
+      });
     });
 
     // Tìm kiếm debounce

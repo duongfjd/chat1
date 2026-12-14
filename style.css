@@ -1990,3 +1990,70 @@ body { background: var(--bg-canvas); }
   .utilities-grid { grid-template-columns: 1fr; }
   .utility-card { padding: 16px; }
 }
+
+/* Trang làm việc: điểm bắt đầu rõ ràng và lối tắt tới nội dung quan trọng. */
+.workspace-welcome { position: relative; display: flex; min-height: 250px; overflow: hidden; padding: 32px 36px; border-radius: 20px; background: #113e36; color: #f5fffa; box-shadow: 0 16px 36px rgba(12, 69, 54, .15); }
+.workspace-welcome::before { content: ''; position: absolute; width: 460px; height: 460px; right: -30px; top: -230px; border-radius: 50%; background: radial-gradient(circle, rgba(113, 213, 165, .22), transparent 68%); pointer-events: none; }
+.welcome-copy { position: relative; z-index: 1; max-width: 530px; }
+.welcome-eyebrow { display: flex; align-items: center; gap: 8px; color: #b7e8d4; font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+.welcome-dot { width: 7px; height: 7px; border-radius: 50%; background: #a3e6bc; box-shadow: 0 0 0 4px rgba(163, 230, 188, .15); }
+.welcome-copy h2 { margin: 14px 0 10px; font-size: clamp(28px, 3.2vw, 42px); line-height: 1.12; letter-spacing: -.055em; }
+.welcome-copy h2 em { color: #b3e3c5; font-style: normal; }
+.welcome-copy p { margin: 0; max-width: 450px; color: #c5dfd4; font-size: 13px; line-height: 1.65; }
+.welcome-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 20px; }
+.welcome-actions button { min-height: 38px; padding: 8px 14px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.welcome-primary { border: 1px solid #e9fff2; color: #143d32; background: #e9fff2; }
+.welcome-primary:hover { background: #c9f1d8; }
+.welcome-secondary { border: 1px solid rgba(220, 255, 233, .32); color: #effff5; background: rgba(255, 255, 255, .07); }
+.welcome-secondary:hover { background: rgba(255, 255, 255, .15); }
+.welcome-illustration { position: absolute; width: 315px; height: 250px; right: 7%; bottom: 0; }
+.illustration-orbit { position: absolute; border: 1px solid rgba(178, 239, 200, .20); border-radius: 50%; }
+.orbit-one { width: 205px; height: 205px; top: 20px; left: 55px; }
+.orbit-two { width: 260px; height: 260px; top: -8px; left: 27px; }
+.illustration-card { position: absolute; width: 158px; height: 164px; border-radius: 14px; padding: 17px; box-shadow: 0 15px 28px rgba(0, 20, 15, .20); }
+.card-back { top: 35px; left: 78px; transform: rotate(-12deg); background: #77ad98; }
+.card-front { top: 48px; left: 100px; transform: rotate(7deg); background: #f4fbf4; color: #27483c; }
+.illustration-card i { display: block; height: 6px; margin-top: 9px; border-radius: 5px; background: #d8e8dd; }
+.illustration-card i:last-of-type { width: 65%; }
+.card-front b { display: block; margin-top: 12px; font-size: 10px; }
+.illustration-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #d9f0df; color: #14785f; font-size: 20px; }
+.illustration-dots { margin-top: 12px; color: #70ad8b; font-size: 8px; }
+.illustration-spark { position: absolute; color: #b4e8c5; font-size: 25px; }
+.spark-one { top: 40px; right: 12px; }.spark-two { left: 31px; bottom: 37px; font-size: 18px; }
+.workspace-shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.shortcut-card { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 15px; border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); box-shadow: var(--shadow-sm); text-align: left; cursor: pointer; transition: border-color var(--transition), transform var(--transition); }
+.shortcut-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.shortcut-icon { display: grid; flex: 0 0 40px; width: 40px; height: 40px; place-items: center; border-radius: 12px; font-size: 23px; font-weight: 600; }
+.shortcut-all { background: #e1f4e9; color: #14775d; }.shortcut-today { background: #fff0da; color: #ad6a13; }.shortcut-pinned { background: #e9effe; color: #4d6db7; }.shortcut-favorite { background: #fbe8ed; color: #b15570; }
+.shortcut-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; line-height: 1.35; }.shortcut-copy strong { font-size: 20px; letter-spacing: -.04em; }.shortcut-copy span { overflow: hidden; color: var(--text-muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.shortcut-arrow { color: var(--text-muted); font-size: 15px; }
+.workspace-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 30px 0 14px; }
+.section-eyebrow { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+.workspace-section-heading h2 { margin: 4px 0 0; font-size: 20px; letter-spacing: -.035em; }
+.result-count { padding: 5px 9px; border-radius: 7px; background: var(--bg-subtle); color: var(--text-secondary); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.quick-add-bar::before { content: '+'; display: grid; flex: 0 0 34px; height: 34px; align-self: center; place-items: center; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-size: 21px; }
+.item-card { position: relative; }
+.item-card-top { gap: 12px; }
+.item-url { padding: 8px 10px; border-radius: 8px; background: var(--bg-subtle); }
+.item-title { letter-spacing: -.015em; }
+.item-card-actions { gap: 4px; }
+@media (max-width: 1100px) { .welcome-illustration { right: 1%; opacity: .8; } .welcome-copy { max-width: 58%; } }
+@media (max-width: 768px) {
+  .workspace-welcome { min-height: 220px; padding: 24px; }
+  .welcome-copy { max-width: 70%; }
+  .welcome-copy h2 { font-size: 29px; }
+  .welcome-illustration { right: -100px; bottom: -28px; transform: scale(.72); transform-origin: center; opacity: .5; }
+  .workspace-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .shortcut-card { padding: 12px; }
+  .shortcut-arrow { display: none; }
+  .shortcut-card { gap: 9px; }
+  .workspace-section-heading { margin-top: 25px; }
+}
+@media (max-width: 420px) {
+  .workspace-welcome { padding: 22px 20px; }
+  .welcome-copy { max-width: 100%; }
+  .welcome-copy p { max-width: 230px; }
+  .welcome-illustration { opacity: .2; }
+  .welcome-actions { gap: 6px; }
+  .welcome-actions button { padding: 8px 10px; }
+}

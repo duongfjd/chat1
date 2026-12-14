@@ -351,6 +351,32 @@
 
           <!-- 2. Chế độ Danh sách mục -->
           <section id="items-section" class="items-section">
+            <section class="workspace-welcome" id="workspace-welcome" aria-labelledby="welcome-title">
+              <div class="welcome-copy">
+                <div class="welcome-eyebrow"><span class="welcome-dot"></span> KHÔNG GIAN CÁ NHÂN</div>
+                <h2 id="welcome-title">Mọi thứ bạn cần,<br><em>ở một nơi.</em></h2>
+                <p>Lưu lại ý tưởng, sắp xếp công việc và tìm nhanh những điều quan trọng.</p>
+                <div class="welcome-actions">
+                  <button type="button" class="welcome-primary" id="welcome-add">＋ <span>Thêm mục mới</span></button>
+                  <button type="button" class="welcome-secondary" id="welcome-dashboard">Xem tổng quan <span aria-hidden="true">↗</span></button>
+                </div>
+              </div>
+              <div class="welcome-illustration" aria-hidden="true">
+                <div class="illustration-orbit orbit-one"></div><div class="illustration-orbit orbit-two"></div>
+                <div class="illustration-card card-back"><span></span><i></i><i></i></div>
+                <div class="illustration-card card-front"><div class="illustration-icon">✳</div><b>Không gian của bạn</b><i></i><i></i><div class="illustration-dots">● &nbsp; ● &nbsp; ●</div></div>
+                <div class="illustration-spark spark-one">✳</div><div class="illustration-spark spark-two">✦</div>
+              </div>
+            </section>
+
+            <div class="workspace-shortcuts" id="workspace-shortcuts" aria-label="Truy cập nhanh">
+              <button type="button" class="shortcut-card" data-shortcut="all"><span class="shortcut-icon shortcut-all">▦</span><span class="shortcut-copy"><strong id="shortcut-count-all">0</strong><span>Tất cả mục</span></span><span class="shortcut-arrow">↗</span></button>
+              <button type="button" class="shortcut-card" data-shortcut="today"><span class="shortcut-icon shortcut-today">◷</span><span class="shortcut-copy"><strong id="shortcut-count-today">0</strong><span>Việc đến hạn</span></span><span class="shortcut-arrow">↗</span></button>
+              <button type="button" class="shortcut-card" data-shortcut="pinned"><span class="shortcut-icon shortcut-pinned">⌁</span><span class="shortcut-copy"><strong id="shortcut-count-pinned">0</strong><span>Đã ghim</span></span><span class="shortcut-arrow">↗</span></button>
+              <button type="button" class="shortcut-card" data-shortcut="favorite"><span class="shortcut-icon shortcut-favorite">☆</span><span class="shortcut-copy"><strong id="shortcut-count-favorite">0</strong><span>Yêu thích</span></span><span class="shortcut-arrow">↗</span></button>
+            </div>
+
+            <div class="workspace-section-heading"><div><div class="section-eyebrow">THƯ VIỆN CỦA BẠN</div><h2 id="workspace-list-title">Danh sách lưu trữ</h2></div><span class="result-count" id="workspace-result-count" aria-live="polite">0 mục</span></div>
             <!-- Thanh thêm nhanh (Quick Add) -->
             <form id="quick-add-form" class="quick-add-bar" autocomplete="off">
               <input

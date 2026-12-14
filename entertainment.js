@@ -6,8 +6,11 @@
   var close = document.getElementById('btn-close-fun');
   var lastQuizRequest = 0;
 
-  open.addEventListener('click', function () { modal.hidden = false; close.focus(); });
-  function closeModal() { modal.hidden = true; open.focus(); }
+  var opener = open;
+  [open, document.getElementById('btn-topbar-fun'), document.getElementById('btn-welcome-fun')].forEach(function (button) {
+    button.addEventListener('click', function () { opener = button; modal.hidden = false; close.focus(); });
+  });
+  function closeModal() { modal.hidden = true; opener.focus(); }
   close.addEventListener('click', closeModal);
   modal.addEventListener('click', function (event) { if (event.target === modal) closeModal(); });
   document.addEventListener('keydown', function (event) {

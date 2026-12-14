@@ -2076,3 +2076,16 @@ html.dark .fun-kicker, html.dark .fun-tag { color: #cfb7ff; }
 .fun-quiz { min-height: 130px; }.fun-quiz p { line-height: 1.5; }.fun-quiz-answers { display: grid; gap: 6px; }.fun-answer { padding: 8px 10px; border: 1px solid var(--border-hairline); border-radius: 8px; background: var(--bg-subtle); color: var(--text-primary); text-align: left; cursor: pointer; }.fun-answer:hover:not(:disabled) { border-color: var(--accent); }.fun-answer.correct { border-color: var(--success); }.fun-answer.incorrect { border-color: var(--danger); }.fun-answer:disabled { cursor: default; }
 .fun-privacy { margin: 0; font-size: 12px; color: var(--text-muted); }
 @media (max-width: 600px) { .fun-grid { grid-template-columns: 1fr; }.fun-intro { padding: 18px; }.fun-intro h3 { font-size: 18px; }.fun-intro > span { font-size: 34px; }.fun-image-box { height: 170px; } }
+
+/* Lối vào giải trí hiển thị ngay, kể cả trên điện thoại. */
+.topbar-fun { background: #ede6ff; color: #583e99; border-color: #d8cafa; }
+.topbar-fun:hover { background: #e0d3fa; }
+html.dark .topbar-fun { background: #40315e; color: #f1e8ff; border-color: #5e4b7c; }
+.welcome-fun { color: #fff3c9; border-color: rgba(255, 234, 166, .52); }
+@media (max-width: 768px) {
+  .topbar-actions { gap: 4px; }
+  .topbar-fun { padding: 6px 8px; }
+  .topbar-left { min-width: 0; }
+  .view-title { min-width: 0; }
+}
+@media (max-width: 380px) { #btn-sync-now { padding-left: 7px; padding-right: 7px; } }

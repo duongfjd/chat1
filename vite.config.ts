@@ -25,7 +25,7 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
-          const staticFiles = ['config.js', 'app.js', 'manifest.json', 'sw.js', 'Code.gs'];
+          const staticFiles = ['config.js', 'app.js', 'utilities.js', 'manifest.json', 'sw.js', 'Code.gs'];
           for (const file of staticFiles) {
             const srcFile = path.resolve(__dirname, file);
             if (fs.existsSync(distDir) && fs.existsSync(srcFile)) {

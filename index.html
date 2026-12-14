@@ -47,6 +47,7 @@
     </script>
     <script defer src="./config.js"></script>
     <script defer src="./app.js"></script>
+    <script defer src="./utilities.js"></script>
   </head>
   <body>
     <div id="app" class="app-shell">
@@ -198,6 +199,9 @@
         </nav>
 
         <div class="sidebar-footer">
+          <button type="button" class="sidebar-util-btn utilities-launch" id="btn-open-utilities">
+            <span>✦ Góc tiện ích</span><span class="utilities-new">MỚI</span>
+          </button>
           <button type="button" class="sidebar-util-btn" id="btn-open-logs">
             <span>Nhật ký thay đổi</span>
           </button>
@@ -431,6 +435,48 @@
             </div>
           </section>
         </main>
+      </div>
+    </div>
+
+    <div id="utilities-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="utilities-title">
+      <div class="modal-card utilities-modal">
+        <div class="modal-header">
+          <div><div class="utilities-eyebrow">KHÔNG GIAN CỦA BẠN</div><h2 id="utilities-title" class="modal-title">Góc tiện ích</h2></div>
+          <button type="button" class="icon-btn" id="btn-close-utilities" aria-label="Đóng góc tiện ích">✕</button>
+        </div>
+        <div class="modal-body utilities-body">
+          <p class="utilities-intro">Một chút tiện ích cho ngày làm việc nhẹ nhàng hơn.</p>
+          <div class="utilities-grid">
+            <section class="utility-card utility-clock">
+              <div class="utility-label">◷ &nbsp; THỜI GIAN HÔM NAY</div>
+              <div id="utility-clock" class="utility-time">--:--:--</div>
+              <div id="utility-date" class="utility-muted"></div>
+            </section>
+            <section class="utility-card">
+              <div class="utility-label">☀ &nbsp; THỜI TIẾT</div>
+              <p class="utility-muted">Tìm thời tiết theo tên thành phố.</p>
+              <form id="utility-weather-form" class="utility-weather-form">
+                <label class="sr-only" for="utility-city">Tên thành phố</label>
+                <input id="utility-city" class="form-input" placeholder="Ví dụ: Hà Nội" required maxlength="80">
+                <button class="btn btn-primary btn-sm" type="submit">Xem</button>
+              </form>
+              <div id="utility-weather-result" class="utility-result" aria-live="polite">Nhập thành phố để xem thời tiết hiện tại.</div>
+              <div class="utility-source">Dữ liệu: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></div>
+            </section>
+            <section class="utility-card">
+              <div class="utility-label">◴ &nbsp; TẬP TRUNG</div>
+              <div id="utility-timer" class="utility-timer tabular-nums" aria-live="off">25:00</div>
+              <p id="utility-timer-status" class="utility-muted" aria-live="polite">25 phút dành cho việc quan trọng.</p>
+              <div class="utility-actions"><button id="utility-timer-toggle" class="btn btn-primary btn-sm" type="button">Bắt đầu</button><button id="utility-timer-reset" class="btn btn-secondary btn-sm" type="button">Đặt lại</button></div>
+            </section>
+            <section class="utility-card utility-note-card">
+              <div class="utility-label">✎ &nbsp; GHI CHÚ NHANH</div>
+              <label class="sr-only" for="utility-note">Ghi chú nhanh trên thiết bị</label>
+              <textarea id="utility-note" class="form-input utility-note" maxlength="5000" placeholder="Viết điều bạn muốn ghi nhớ..."></textarea>
+              <div id="utility-note-status" class="utility-source" aria-live="polite">Chỉ lưu trên trình duyệt này, không đồng bộ.</div>
+            </section>
+          </div>
+        </div>
       </div>
     </div>
 

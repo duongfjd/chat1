@@ -2100,3 +2100,127 @@ html.dark .topbar-fun { background: #40315e; color: #f1e8ff; border-color: #5e4b
 .game-guess-form { display: flex; gap: 6px; }.game-guess-form input { min-width: 0; width: 100%; }.game-guess-status { min-height: 48px; margin: 12px 0; color: var(--text-secondary); font-size: 13px; }
 @media (max-width: 800px) { .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .games-grid { grid-template-columns: 1fr; }.game-status { min-height: auto; }.game-card { min-height: 0; }.game-reset { margin-top: 0; } }
+
+/* Không gian làm việc: ưu tiên nội dung, các thao tác và khả năng đọc. */
+:root {
+  --bg-canvas: #f5f7fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f0f3f9;
+  --bg-hover: #e7edf7;
+  --border-hairline: #e1e7f0;
+  --border-strong: #c9d4e3;
+  --text-primary: #19253a;
+  --text-secondary: #52627a;
+  --text-muted: #687890;
+  --accent: #315ed1;
+  --accent-hover: #254db5;
+  --accent-soft: rgba(49, 94, 209, .09);
+  --accent-text: #ffffff;
+  --shadow-sm: 0 2px 8px rgba(28, 44, 75, .04);
+  --shadow-lg: 0 24px 70px rgba(22, 35, 60, .2);
+  --sidebar-width: 250px;
+  --topbar-height: 68px;
+}
+html.dark {
+  --bg-canvas: #101724;
+  --bg-surface: #192334;
+  --bg-subtle: #222f43;
+  --bg-hover: #2b3b54;
+  --border-hairline: #304059;
+  --border-strong: #435774;
+  --text-primary: #eef3fc;
+  --text-secondary: #bdcbe0;
+  --text-muted: #9cacc4;
+  --accent: #91afff;
+  --accent-hover: #b1c5ff;
+  --accent-soft: rgba(145, 175, 255, .14);
+  --accent-text: #142447;
+}
+.sidebar { box-shadow: none; }
+.sidebar-header { padding: 0 18px; }
+.brand-mark { letter-spacing: -.02em; }
+.brand-icon { width: 34px; height: 34px; border-radius: 10px; background: #315ed1; box-shadow: none; }
+.sidebar-scroll { padding-top: 12px; }
+.nav-group-label { color: var(--text-muted); letter-spacing: .07em; }
+.nav-item { min-height: 37px; border-radius: 8px; }
+.nav-item.active { box-shadow: none; font-weight: 700; }
+.nav-count { background: transparent; }
+.sidebar-footer { gap: 2px; }
+.sidebar-util-btn, .fun-launch, .utilities-launch { background: transparent; color: var(--text-secondary); font-weight: 600; }
+.sidebar-util-btn:hover, .fun-launch:hover, .utilities-launch:hover { background: var(--bg-hover); color: var(--text-primary); }
+.utilities-new { background: var(--bg-subtle); color: var(--text-muted); }
+.topbar { gap: 18px; padding: 0 28px; background: var(--bg-surface); }
+.view-title { font-size: 17px; letter-spacing: -.02em; }
+.topbar-search { max-width: 530px; }
+.search-input { height: 40px; border: 1px solid var(--border-hairline); background: var(--bg-canvas); }
+.topbar-fun { display: none; }
+.main-content { max-width: 1600px; width: 100%; margin: 0 auto; padding: 26px 28px 64px; }
+.btn { border-radius: 8px; font-weight: 650; }
+.btn-primary { box-shadow: none; }
+.btn-secondary, .select-sm { box-shadow: none; }
+.workspace-welcome { min-height: 0; display: block; padding: 24px 26px; border: 1px solid var(--border-hairline); border-radius: 14px; color: var(--text-primary); background: var(--bg-surface); box-shadow: var(--shadow-sm); }
+.workspace-welcome::before, .welcome-illustration { display: none; }
+.welcome-copy { max-width: none; }
+.welcome-eyebrow { color: var(--accent); letter-spacing: .1em; }
+.welcome-dot { background: var(--accent); box-shadow: none; }
+.welcome-copy h2 { margin: 8px 0 5px; color: var(--text-primary); font-size: 24px; letter-spacing: -.035em; }
+.welcome-copy p { max-width: none; color: var(--text-secondary); font-size: 14px; }
+.welcome-actions { margin-top: 16px; }
+.welcome-actions button { min-height: 36px; border-radius: 8px; font-size: 13px; }
+.welcome-primary { border-color: var(--accent); background: var(--accent); color: var(--accent-text); }
+.welcome-primary:hover { background: var(--accent-hover); }
+.welcome-secondary { border-color: var(--border-strong); color: var(--text-primary); background: var(--bg-surface); }
+.welcome-secondary:hover { background: var(--bg-hover); }
+.welcome-fun { display: none; }
+.workspace-shortcuts { gap: 10px; margin-top: 12px; }
+.shortcut-card { padding: 12px 14px; border-radius: 12px; box-shadow: none; }
+.shortcut-card:hover { transform: none; background: var(--bg-subtle); }
+.shortcut-icon { width: 36px; height: 36px; flex-basis: 36px; border-radius: 9px; font-size: 20px; }
+.shortcut-copy strong { font-size: 18px; }
+.shortcut-copy span { font-size: 12px; }
+.workspace-section-heading { margin: 28px 0 12px; }
+.workspace-section-heading h2 { font-size: 19px; }
+.quick-add-bar { margin-bottom: 14px; border-radius: 10px; box-shadow: none; }
+.toolbar { padding: 12px 0; margin-bottom: 12px; border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline); }
+.toolbar-filters, .toolbar-actions { gap: 8px; }
+.segmented { border: 1px solid var(--border-hairline); border-radius: 8px; }
+.seg-btn { min-height: 34px; }
+.seg-btn.active { color: var(--text-primary); box-shadow: 0 1px 4px rgba(20, 40, 70, .12); }
+.items-grid { gap: 12px; }
+.item-card, .panel, .kpi-card, .table-wrap, .vault-bar { border-radius: 12px; box-shadow: var(--shadow-sm); }
+.item-card { padding: 18px; }
+.item-card:hover { border-color: var(--border-strong); box-shadow: 0 5px 16px rgba(28, 44, 75, .08); }
+.item-favicon, .item-type-glyph { border-radius: 9px; }
+.item-title { font-size: 15px; }
+.item-meta-line, .item-snippet { color: var(--text-secondary); }
+.item-card-actions { border-top: 1px solid var(--border-hairline); }
+.empty-state { border-radius: 12px; }
+.modal-overlay { padding: 20px; background: rgba(15, 25, 43, .55); }
+.modal-card { border-radius: 14px; }
+.modal-header { border-bottom: 1px solid var(--border-hairline); }
+.modal-title { letter-spacing: -.025em; }
+.form-input, .select-sm { border-radius: 8px; }
+.fun-card, .utility-card { border-radius: 12px; box-shadow: none; }
+.fun-intro { background: #43599a; }
+.mobile-fab { box-shadow: 0 8px 22px rgba(49, 94, 209, .3); }
+@media (max-width: 768px) {
+  .topbar { padding: 10px 14px; gap: 8px; }
+  .topbar-search { max-width: none; }
+  .main-content { padding: 18px 14px 88px; }
+  .workspace-welcome { padding: 20px; }
+  .welcome-copy { max-width: none; }
+  .welcome-copy h2 { font-size: 21px; }
+  .workspace-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toolbar { align-items: stretch; }
+  .toolbar-filters, .toolbar-actions { width: 100%; }
+  #task-filter-group { max-width: 100%; overflow-x: auto; }
+  #task-filter-group .seg-btn { flex: 0 0 auto; }
+  .modal-overlay { padding: 10px; }
+  .modal-card { max-height: calc(100dvh - 20px); }
+}
+@media (max-width: 420px) {
+  .shortcut-card { padding: 10px; }
+  .shortcut-icon { width: 32px; height: 32px; flex-basis: 32px; }
+  .shortcut-copy span { font-size: 11px; }
+  .welcome-actions button { padding-left: 10px; padding-right: 10px; }
+}

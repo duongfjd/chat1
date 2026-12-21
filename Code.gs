@@ -665,6 +665,13 @@ function handleUploadFile_(ss, payload) {
   var decoded = Utilities.base64Decode(payload.base64Data);
   var blob = Utilities.newBlob(decoded, mimeType, payload.fileName);
   var file = folder.createFile(blob);
+  try {
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.COMMENT);
+  } catch (err) {
+    // Không để lại tệp chưa được gắn vào ứng dụng khi thiết lập chia sẻ thất bại.
+    try { file.setTrashed(true); } catch (cleanupErr) { /* Giữ lỗi chia sẻ ban đầu. */ }
+    throw new Error('Không thể cấp quyền xem và nhận xét cho người có liên kết. Kiểm tra chính sách chia sẻ của Google Drive: ' + err.message);
+  }
 
   appendLog_(ss, 'UPLOAD_FILE:' + payload.fileName.slice(0, 50), file.getId());
 

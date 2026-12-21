@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./style.css?v=7" />
     <script>
       // Áp dụng giao diện Sáng/Tối ngay lập tức trước khi render để tránh chớp sáng
       (function () {
@@ -46,7 +46,7 @@
       })();
     </script>
     <script defer src="./config.js"></script>
-    <script defer src="./app.js"></script>
+    <script defer src="./app.js?v=7"></script>
     <script defer src="./utilities.js"></script>
     <script defer src="./entertainment.js"></script>
     <script defer src="./games.js"></script>
@@ -357,9 +357,9 @@
           <section id="items-section" class="items-section">
             <section class="workspace-welcome" id="workspace-welcome" aria-labelledby="welcome-title">
               <div class="welcome-copy">
-                <div class="welcome-eyebrow"><span class="welcome-dot"></span> KHÔNG GIAN CÁ NHÂN</div>
-                <h2 id="welcome-title">Không gian làm việc của bạn</h2>
-                <p>Lưu lại những điều quan trọng và tìm thấy chúng khi cần.</p>
+                <div class="welcome-eyebrow"><span class="welcome-dot"></span> KHÔNG GIAN CỦA BẠN</div>
+                <h2 id="welcome-title">Mọi thứ quan trọng,<br><em>đều ở đây.</em></h2>
+                <p>Một nơi cho tài liệu, liên kết và những việc bạn cần làm.</p>
                 <div class="welcome-actions">
                   <button type="button" class="welcome-primary" id="welcome-add">＋ <span>Thêm mục mới</span></button>
                   <button type="button" class="welcome-secondary" id="welcome-dashboard">Xem tổng quan <span aria-hidden="true">↗</span></button>
@@ -381,6 +381,7 @@
               <button type="button" class="shortcut-card" data-shortcut="favorite"><span class="shortcut-icon shortcut-favorite">☆</span><span class="shortcut-copy"><strong id="shortcut-count-favorite">0</strong><span>Yêu thích</span></span><span class="shortcut-arrow">↗</span></button>
             </div>
 
+            <div class="library-panel">
             <div class="workspace-section-heading"><div><div class="section-eyebrow">THƯ VIỆN CỦA BẠN</div><h2 id="workspace-list-title">Danh sách lưu trữ</h2></div><span class="result-count" id="workspace-result-count" aria-live="polite">0 mục</span></div>
             <!-- Thanh thêm nhanh (Quick Add) -->
             <form id="quick-add-form" class="quick-add-bar" autocomplete="off">
@@ -433,8 +434,8 @@
                   <option value="priority">Ưu tiên cao nhất</option>
                 </select>
                 <div class="segmented" role="group" aria-label="Chế độ hiển thị">
-                  <button type="button" class="seg-btn active" data-layout="grid" title="Dạng lưới">Lưới</button>
-                  <button type="button" class="seg-btn" data-layout="list" title="Dạng danh sách">Danh sách</button>
+                  <button type="button" class="seg-btn" data-layout="grid" title="Dạng lưới">Lưới</button>
+                  <button type="button" class="seg-btn active" data-layout="list" title="Dạng danh sách">Danh sách</button>
                   <button type="button" class="seg-btn" data-layout="table" title="Dạng bảng">Bảng</button>
                 </div>
               </div>
@@ -463,6 +464,7 @@
                 <button type="button" id="btn-prev-page" class="btn btn-secondary btn-sm">Trang trước</button>
                 <button type="button" id="btn-next-page" class="btn btn-secondary btn-sm">Trang sau</button>
               </div>
+            </div>
             </div>
           </section>
         </main>

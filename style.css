@@ -2224,3 +2224,123 @@ html.dark {
   .shortcut-copy span { font-size: 11px; }
   .welcome-actions button { padding-left: 10px; padding-right: 10px; }
 }
+
+/* Bố cục thư viện: điều hướng tối, phần giới thiệu nổi bật và danh sách dạng hàng. */
+:root {
+  --bg-canvas: #f3f2ee;
+  --bg-surface: #fffefa;
+  --bg-subtle: #f1f2ef;
+  --bg-hover: #e8ece8;
+  --border-hairline: #e5e8e1;
+  --border-strong: #cdd6cb;
+  --text-primary: #1c302c;
+  --text-secondary: #52665e;
+  --text-muted: #71847a;
+  --accent: #1d715c;
+  --accent-hover: #155b49;
+  --accent-soft: rgba(29, 113, 92, .10);
+  --accent-text: #ffffff;
+}
+html.dark {
+  --bg-canvas: #101b19;
+  --bg-surface: #192723;
+  --bg-subtle: #243630;
+  --bg-hover: #30443b;
+  --border-hairline: #30453b;
+  --border-strong: #4a6255;
+  --text-primary: #edf7f0;
+  --text-secondary: #c2d6c9;
+  --text-muted: #a2bbac;
+  --accent: #92d9b6;
+  --accent-hover: #b3e9cd;
+  --accent-soft: rgba(146, 217, 182, .14);
+  --accent-text: #173528;
+}
+.sidebar { background: #173b34; border-color: #173b34; color: #f4fbf6; }
+.sidebar .brand-mark { color: #fff; }
+.sidebar .brand-icon { background: #d9f1dc; color: #173b34; }
+.sidebar .nav-group-label { color: #a5c4b4; }
+.sidebar .nav-item, .sidebar .sidebar-util-btn { color: #e2f0e6; }
+.sidebar .nav-item:hover, .sidebar .sidebar-util-btn:hover { background: #285347; color: #fff; }
+.sidebar .nav-item.active { background: #d9f1dc; color: #173b34; }
+.sidebar .nav-count { color: #bed3c5; }
+.sidebar .nav-item.active .nav-count { background: transparent; color: #315d4a; }
+.sidebar .tiny-link-btn { color: #c5e7d0; }
+.sidebar .sidebar-footer { border-color: #386054; }
+.sidebar .utilities-new { background: #325e50; color: #e3f3e5; }
+.sidebar .tag-filter-btn { background: #285347; border-color: #477263; color: #e2f0e6; }
+.sidebar .icon-btn { color: #fff; }
+.topbar { border-bottom: 0; background: var(--bg-canvas); }
+.topbar-search { max-width: 460px; }
+.search-input { background: var(--bg-surface); }
+.main-content { max-width: 1500px; padding-top: 12px; }
+.workspace-welcome { min-height: 220px; display: flex; align-items: center; padding: 32px 38px; border: 0; border-radius: 20px; background: #dcebdd; color: #173d31; box-shadow: none; }
+.workspace-welcome::before { display: block; width: 360px; height: 360px; top: -160px; right: -70px; background: rgba(255,255,255,.33); }
+.welcome-copy { max-width: 70%; }
+.welcome-eyebrow { color: #326850; }
+.welcome-dot { background: #397a5d; }
+.welcome-copy h2 { margin: 12px 0 10px; color: #173d31; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -.055em; }
+.welcome-copy h2 em { color: #448c65; }
+.welcome-copy p { color: #476b58; }
+.welcome-primary { background: #1e5c46; border-color: #1e5c46; color: #fff; }
+.welcome-primary:hover { background: #154d3a; }
+.welcome-secondary { background: transparent; border-color: #9abda4; color: #234f39; }
+.welcome-secondary:hover { background: rgba(255,255,255,.45); }
+.welcome-illustration { display: block; right: 6%; opacity: 1; }
+.workspace-shortcuts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 16px 0 22px; padding: 12px 8px; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; }
+.shortcut-card { border: 0; border-right: 1px solid var(--border-hairline); border-radius: 0; background: transparent; padding: 8px 16px; }
+.shortcut-card:last-child { border-right: 0; }
+.shortcut-card:hover { border-color: var(--border-hairline); background: var(--bg-subtle); }
+.shortcut-copy { flex-direction: column-reverse; gap: 2px; }
+.shortcut-copy strong { font-size: 21px; }
+.shortcut-copy span { font-size: 12px; }
+.library-panel { padding: 24px; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 18px; }
+.workspace-section-heading { margin: 0 0 18px; }
+.workspace-section-heading h2 { font-size: 22px; }
+.quick-add-bar { background: var(--bg-subtle); border-color: transparent; }
+.toolbar { border-top: 0; margin-bottom: 0; }
+.items-list { gap: 0; }
+.items-list .item-card { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(100px, .75fr) auto; gap: 8px 20px; padding: 16px 8px; border: 0; border-bottom: 1px solid var(--border-hairline); border-radius: 0; box-shadow: none; background: transparent; }
+.items-list .item-card:hover { background: var(--bg-subtle); box-shadow: none; }
+.items-list .item-card-top { grid-column: 1; grid-row: 1 / span 2; }
+.items-list .item-url, .items-list .item-snippet, .items-list .item-tags-line { grid-column: 2; min-width: 0; }
+.items-list .item-card-actions { grid-column: 3; grid-row: 1 / span 2; }
+.items-list .item-action-group { flex-wrap: wrap; }
+.item-favicon, .item-type-glyph { width: 40px; height: 40px; }
+.item-title { font-size: 14px; }
+.modal-card { border-radius: 18px; }
+@media (max-width: 1100px) {
+  .items-list .item-card { grid-template-columns: minmax(0, 1fr) auto; }
+  .items-list .item-card-top { grid-column: 1; grid-row: 1; }
+  .items-list .item-url, .items-list .item-snippet, .items-list .item-tags-line { grid-column: 1; }
+  .items-list .item-card-actions { grid-column: 2; grid-row: 1 / span 3; }
+}
+@media (max-width: 768px) {
+  .main-content { padding: 8px 14px 90px; }
+  .workspace-welcome { min-height: 190px; padding: 24px; }
+  .welcome-copy { max-width: 100%; }
+  .welcome-copy h2 { font-size: 30px; }
+  .welcome-illustration { display: none; }
+  .workspace-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; margin: 12px 0 16px; }
+  .shortcut-card { padding: 10px; border-right: 0; }
+  .shortcut-card:nth-child(odd) { border-right: 1px solid var(--border-hairline); }
+  .shortcut-card:nth-child(-n+2) { border-bottom: 1px solid var(--border-hairline); }
+  .library-panel { padding: 18px 14px; border-radius: 14px; }
+  .workspace-section-heading h2 { font-size: 19px; }
+  .items-list .item-card { display: flex; align-items: stretch; padding: 16px 2px; gap: 8px; }
+  .items-list .item-card-actions { padding-top: 9px; border-top: 1px solid var(--border-hairline); }
+}
+@media (min-width: 769px) {
+  .items-section { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; align-items: stretch; }
+  .workspace-welcome { min-height: 235px; }
+  .workspace-shortcuts { grid-template-columns: 1fr; margin: 0; padding: 6px 12px; }
+  .shortcut-card, .shortcut-card:last-child { border: 0; border-bottom: 1px solid var(--border-hairline); padding: 8px; }
+  .shortcut-card:last-child { border-bottom: 0; }
+  .shortcut-copy { flex-direction: row-reverse; align-items: center; justify-content: space-between; }
+  .shortcut-copy strong { font-size: 17px; }
+  .library-panel { grid-column: 1 / -1; }
+}
+@media (min-width: 769px) and (max-width: 1300px) {
+  .welcome-illustration { display: none; }
+  .welcome-copy { max-width: 100%; }
+}

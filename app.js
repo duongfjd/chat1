@@ -91,7 +91,7 @@
     filterPriority: '',
     searchQuery: '',
     sortBy: 'custom',
-    layout: 'grid', // grid | list | table
+    layout: 'list', // grid | list | table
     page: 1,
 
     // Két tài khoản (chỉ giữ trong RAM, mất khi khóa hoặc tải lại trang)

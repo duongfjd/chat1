@@ -2,13 +2,13 @@
  * Service Worker cho Kho Lưu Trữ Cá Nhân (PWA & Offline App Shell)
  * Chiến lược Network-First cho app shell để luôn nhận bản cập nhật mới nhất của config.js & app.js
  */
-const CACHE_NAME = 'klv-shell-v6';
+const CACHE_NAME = 'klv-shell-v7';
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './style.css',
+  './style.css?v=7',
   './config.js',
-  './app.js',
+  './app.js?v=7',
   './utilities.js',
   './entertainment.js',
   './games.js',

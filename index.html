@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="./style.css?v=7" />
+    <link rel="stylesheet" href="./style.css?v=8" />
     <script>
       // Áp dụng giao diện Sáng/Tối ngay lập tức trước khi render để tránh chớp sáng
       (function () {
@@ -46,7 +46,7 @@
       })();
     </script>
     <script defer src="./config.js"></script>
-    <script defer src="./app.js?v=7"></script>
+    <script defer src="./app.js?v=8"></script>
     <script defer src="./utilities.js"></script>
     <script defer src="./entertainment.js"></script>
     <script defer src="./games.js"></script>
@@ -382,14 +382,15 @@
             </div>
 
             <div class="library-panel">
-            <div class="workspace-section-heading"><div><div class="section-eyebrow">THƯ VIỆN CỦA BẠN</div><h2 id="workspace-list-title">Danh sách lưu trữ</h2></div><span class="result-count" id="workspace-result-count" aria-live="polite">0 mục</span></div>
+            <div class="workspace-section-heading"><div><h2 id="workspace-list-title">Thư viện của bạn</h2><p class="workspace-description">Tìm và sắp xếp những gì bạn đã lưu.</p></div><span class="result-count" id="workspace-result-count" aria-live="polite">0 mục</span></div>
             <!-- Thanh thêm nhanh (Quick Add) -->
             <form id="quick-add-form" class="quick-add-bar" autocomplete="off">
               <input
                 type="text"
                 id="quick-add-input"
                 class="quick-add-input"
-                placeholder="Thêm nhanh: dán URL bất kỳ, hoặc gõ 't: Việc cần làm' / 'n: Ghi chú nhanh' rồi nhấn Enter..."
+                placeholder="Dán liên kết hoặc nhập t: công việc, n: ghi chú"
+                aria-label="Thêm nhanh liên kết, công việc hoặc ghi chú"
               />
               <button type="submit" class="btn btn-secondary btn-sm">Lưu nhanh</button>
             </form>
@@ -397,14 +398,14 @@
             <!-- Thanh lọc & sắp xếp -->
             <div class="toolbar">
               <div class="toolbar-filters">
-                <div class="segmented" role="group" aria-label="Lọc trạng thái công việc" id="task-filter-group">
+                <details class="task-filter-details" id="task-filter-details"><summary><span id="task-filter-label">Lọc công việc</span></summary><div class="segmented" role="group" aria-label="Lọc trạng thái công việc" id="task-filter-group">
                   <button type="button" class="seg-btn active" data-task-filter="all">Tất cả</button>
                   <button type="button" class="seg-btn" data-task-filter="today">Hôm nay</button>
                   <button type="button" class="seg-btn" data-task-filter="week">Tuần này</button>
                   <button type="button" class="seg-btn" data-task-filter="overdue">Quá hạn</button>
                   <button type="button" class="seg-btn" data-task-filter="open">Chưa xong</button>
                   <button type="button" class="seg-btn" data-task-filter="done">Đã xong</button>
-                </div>
+                </div></details>
 
                 <select id="filter-priority" class="select-sm" aria-label="Lọc theo mức độ ưu tiên">
                   <option value="">Mọi ưu tiên</option>

@@ -1315,7 +1315,7 @@
     ['all', 'today', 'pinned', 'favorite'].forEach(function (key) {
       setText('shortcut-count-' + key, document.getElementById('count-' + key).textContent);
     });
-    setText('workspace-list-title', isTrash ? 'Thùng rác' : (showWelcome ? 'Danh sách lưu trữ' : 'Kết quả hiện tại'));
+    setText('workspace-list-title', isTrash ? 'Thùng rác' : (showWelcome ? 'Thư viện của bạn' : document.getElementById('view-title').textContent));
     setText('workspace-result-count', filtered.length + ' mục');
 
     document.getElementById('quick-add-form').hidden = isTrash || state.isReadOnly;
@@ -1328,6 +1328,8 @@
       state.searchQuery.trim()
     );
     document.getElementById('btn-reset-filters').hidden = !hasActiveFilters;
+    var taskFilterLabels = { today: 'Hôm nay', week: 'Tuần này', overdue: 'Quá hạn', open: 'Chưa xong', done: 'Đã xong' };
+    setText('task-filter-label', taskFilterLabels[state.filterTaskState] ? 'Công việc: ' + taskFilterLabels[state.filterTaskState] : 'Lọc công việc');
 
     // Thanh két tài khoản khi lọc type=account
     var vaultBar = document.getElementById('vault-bar');
@@ -2607,6 +2609,7 @@
         document.querySelectorAll('#task-filter-group .seg-btn').forEach(function (x) { x.classList.remove('active'); });
         b.classList.add('active');
         state.filterTaskState = b.getAttribute('data-task-filter');
+        document.getElementById('task-filter-details').open = false;
         state.page = 1;
         renderAll();
       });
